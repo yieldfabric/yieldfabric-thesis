@@ -3,6 +3,7 @@
 *A foundational thesis on human alignment, the economy as a technology for it, and what the formal structure of intent tells us about ourselves in the age of AI.*
 
 Author: Arturo Rodriguez
+
 Version: 1.0.2026
 
 ---
