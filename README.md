@@ -63,5 +63,3 @@ This document is organised in three parts. **Part I** is the intuitive argument 
 - **[Annex — Technical Glossary](ANNEX.md)** — Definitions of every mathematical and quantum-information-theoretic term used in Part II.
 
 ---
-
-*End of thesis.*
