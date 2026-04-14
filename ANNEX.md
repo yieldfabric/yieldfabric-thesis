@@ -198,9 +198,21 @@ The following terms are defined by the thesis rather than inherited from quantum
 
 **(framework)** Scalars indicating how much goal *g* depends on alignment between humans *i* and *j*. Drawn from a symmetric Dirichlet distribution, rescaled by the pair count so each pair's expected weight is 1. §II.5.
 
-### Calibration parameters μ, ν
+### Calibration parameters μ, ν, γ
 
-**(framework)** μ is the per-edge maintenance cost; ν is the weight on the quantum-diversity term. Together with the pair-weight scale, they bring the three Hamiltonian terms into comparable magnitude. The qualitative phase structure is robust across calibrations; the specific phase boundary location is not. Default values: μ = 0.3, ν = 0.01. §II.5; §II.8.
+**(framework)** μ is the per-edge maintenance cost per unit time — the cost of sustaining one active conversation. ν is the weight on the quantum-diversity term. γ is the decoherence sensitivity — the cost of losing one unit of coherence (von Neumann entropy) per unit time. Together with the pair-weight scale, they bring the Hamiltonian terms into comparable magnitude. The qualitative phase structure is robust across calibrations; the specific phase boundary location is not. Default values: μ = 0.3, ν = 0.01. §II.5; §II.8.
+
+### Lagrangian L(ρ, ρ̇)
+
+**(framework)** The instantaneous cost of one moment of alignment. Defined as L(ρ, ρ̇) = ⟨τ|ρ̇|τ⟩ − μ·Tr[ρ] − γ·S(ρ), where ⟨τ|ρ̇|τ⟩ is the rate of fidelity gain toward the goal-favourable target, μ·Tr[ρ] is the maintenance cost, and γ·S(ρ) is the coherence penalty (S = von Neumann entropy). The action S[ρ(·)] = ∫L dt over a full conversation scores the total cost of that trajectory. The Hamiltonian is derived from the Lagrangian via the Legendre transform at equilibrium (ρ̇ = 0). §II.5.
+
+### Action S[ρ(·)]
+
+**(framework)** The integral of the Lagrangian over a conversation trajectory: A[ρ(·)] = ∫₀ᵀ L(ρ(t), ρ̇(t)) dt. (Written as A rather than the conventional S to avoid collision with von Neumann entropy S(ρ).) Positive action means the conversation produced more alignment than it cost. Negative action means the participants spent more than they built. The optimal conversation extremises the action. §II.5.
+
+### Legendre transform
+
+**(QI standard / classical mechanics)** The mathematical operation that converts a Lagrangian (a function of state and velocity) into a Hamiltonian (a function of state and momentum). The conjugate momentum is π = ∂L/∂ρ̇, and the Hamiltonian is H = Tr[π·ρ̇] − L. In the thesis's Lagrangian, the kinetic terms cancel identically (because L is linear in ρ̇), giving H = μ·Tr[ρ] + γ·S(ρ) — maintenance plus coherence penalty. §II.5.
 
 ---
 

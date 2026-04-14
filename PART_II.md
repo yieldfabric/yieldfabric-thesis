@@ -108,9 +108,45 @@ Given a population Φ and a configuration C, the framework defines a quantum sta
 
 **ρ(C, Φ) is the framework's central object.** Different configurations C over the same population Φ produce different quantum states. The framework's question is not "what is the cost of a configuration?" in the abstract, but rather: *what can we learn about the economy by making measurements on its quantum state?* The framework's optimisation is minimisation: the optimal configuration C* for a given Φ, P(g), and measurement M is argmin_C H(C, Φ; M), with lower H corresponding to a better configuration. **A note on the framing's computational realisation.** The "two observables on the same ρ(C, Φ)" picture is the framework's conceptual statement. In the reference implementation (§II.8) the two measurements are computed as separate procedures sharing inputs (C, Φ, P(g)) rather than as observables acting on a single explicitly-constructed joint density matrix, because constructing the full joint ρ(C, Φ) for all active channels simultaneously at N ≥ 8 is expensive enough to be deferred. The framing is therefore theoretical rather than computational; a unified density-matrix realisation is a concrete extension the framework motivates without yet achieving.
 
-### The General Hamiltonian and Its Measurements
+### The Lagrangian: the Instantaneous Cost of Alignment
 
-The framework's Hamiltonian is a single scalar:
+Before writing the Hamiltonian, the framework derives its structural form. The derivation starts from a simpler object: the **Lagrangian** — the cost of one moment of alignment.
+
+A conversation between two humans is a trajectory through the space of joint states. At each instant, three things are happening simultaneously. The joint state is moving toward (or away from) a goal-favourable deal — this is alignment being produced. The participants are paying to sustain the interaction — attention, time, cognitive effort. And possibilities are being lost — every exchange that commits to a framing closes off alternatives that were open a moment ago. The Lagrangian is the balance of these three at one instant:
+
+**L(ρ, ρ̇) = ⟨τ | ρ̇ | τ⟩ − μ · Tr[ρ] − γ · S(ρ)**
+
+where:
+
+- **⟨τ | ρ̇ | τ⟩** is the rate of fidelity gain — how fast the joint state is moving toward the goal-favourable target τ at this instant. This is the alignment being produced per unit of conversational time.
+- **μ · Tr[ρ]** is the maintenance cost of sustaining the interaction. For a normalised state Tr[ρ] = 1 this is a constant drain μ per unit time — the energy invariance posit of [§I.9](PART_I.md#i9-the-energy-invariance-posit) made formal.
+- **γ · S(ρ)** is the coherence penalty, where S(ρ) = −Tr[ρ log ρ] is the von Neumann entropy. As the conversation progresses and the state decoheres, S increases — possibilities are being lost. γ is the decoherence sensitivity.
+
+The **action** over a conversation from t = 0 to t = T is the integral of the Lagrangian over the full trajectory:
+
+**A[ρ(·)] = ∫₀ᵀ L(ρ(t), ρ̇(t)) dt**
+
+A good conversation has positive action: the accumulated alignment exceeds the accumulated cost and loss. A bad conversation has negative action: the participants spent more than they built. The optimal conversation is the trajectory that extremises the action.
+
+**The Hamiltonian via Legendre transform.** The conjugate momentum is π = ∂L/∂ρ̇ = |τ⟩⟨τ| — the projector onto the goal-favourable target — since ⟨τ|ρ̇|τ⟩ is the only term in L that depends on ρ̇. The Legendre transform gives:
+
+**H = Tr[π · ρ̇] − L = ⟨τ|ρ̇|τ⟩ − ⟨τ|ρ̇|τ⟩ + μ · Tr[ρ] + γ · S(ρ) = μ · Tr[ρ] + γ · S(ρ)**
+
+The kinetic terms cancel identically — not as an approximation, not only at equilibrium, but as an exact consequence of L being linear in ρ̇. The Hamiltonian is **maintenance cost plus coherence penalty**, regardless of how fast the state is evolving.
+
+**What equilibrium adds.** The Legendre transform gives the Hamiltonian's structural form for any state ρ. The equilibrium condition (ρ̇ = 0 — the conversation has settled, the configuration is at rest) determines *which* ρ the Hamiltonian evaluates. At equilibrium, ρ is the state the configuration C produces on population Φ after all active channels have been applied — the object §II.5 defines as ρ(C, Φ). The Hamiltonian becomes a function of the configuration:
+
+**H(C, Φ) = μ · (number of active edges) + γ · S(ρ(C, Φ))**
+
+This is the structural form the Lagrangian derivation constrains the Hamiltonian to have: a maintenance term proportional to the edge count, plus an entropy term that scores the equilibrium state. The specific content of each term — *how* the entropy decomposes into measurable costs, and what additional structural terms the framework includes — is where the definitions of §II.5 enter.
+
+**From the structural form to the thesis's Hamiltonian.** The entropy S(ρ) of the equilibrium state encodes everything the configuration did to the population's joint wanting: how much classical coordination cost the routing structure imposed (captured by the diagonal of ρ) and how much alignment potential the channel composition preserved or destroyed (captured by the off-diagonal coherences). The framework reads these two aspects by choosing two observables M: a diagonal M_classical that extracts routing cost, and an off-diagonal M_entanglement that extracts alignment-potential-missing. The γ · S(ρ) term of the derived Hamiltonian becomes Tr[M · ρ(C, Φ)] for each choice of M — the observable-dependent measurement term.
+
+One structural property of the population is not captured by ρ alone: the quantum diversity QDiv(Φ), which measures the non-commutativity of the population's characteristic operators independently of any specific configuration or goal. This enters as a separate term ν · QDiv(Φ) — a population-level structural cost that any configuration must pay regardless of its edge set, representing the baseline cost of operating a quantum-diverse population (the price of diversity itself, which the energy invariance posit says is paid continuously).
+
+The Lagrangian derivation constrains the Hamiltonian to the form *measurement + maintenance + structure*. The framework's definitions of M, τ, and QDiv supply the specific content of each term. The result is the thesis's Hamiltonian — derived in form, defined in content:
+
+### The General Hamiltonian and Its Measurements
 
 **[H(C, Φ; M) = Tr[M · ρ(C, Φ)] + μ · |C| + ν · QDiv(Φ)](ANNEX.md#path-cost-hamiltonian-hc-m-t)**
 
@@ -294,7 +330,7 @@ Each of the framework's claims has a specific computational verification, a spec
 
 **§II.7's inherited results** (no-cloning, monogamy of entanglement, capacity bounds, decoherence) are partially verified. **Monogamy** is now verified computationally via strong subadditivity and weak monotonicity on every 3-body composed state the proper CPTP pipeline produces — a genuine necessary condition for the channels to be legitimate quantum operations. No-cloning is not directly testable in the cost pipeline; the capacity-bound claim about d_min is not currently tested; the dephasing channel exists in the density-matrix layer but is not wired into the cost computation. The remaining non-verifications stand: the framework inherits them from standard QI theory and the thesis's alignment readings stand on the inheritance.
 
-**§II.9's deferred extensions list**: one item can now be removed. The phase boundary sweep has been turned into concrete computational maps (Phase Diagrams A, B, C). Four items remain explicitly deferred: explicit Lindblad dynamics, a specific measurement operator M for alignment-as-event, multi-partite entanglement beyond pairs, and the connection to lattice gauge theory. Separately, the reference implementation has now committed to concrete constructions for τ_{g,ij} and Q_C that §II.4 previously left open; this is a commitment rather than a removal from the deferred list, and the sim's results should be read as specific to these choices.
+**§II.9's deferred extensions list**: the Lagrangian derivation of §II.5 removes the Hamiltonian's postulatory status — it is now derived from the instantaneous cost of alignment at equilibrium. What remains deferred is the dynamical content: explicit Lindblad operators for frame pressure (empirical, requiring observation of real conversations), a specific measurement operator M for alignment-as-event, multi-partite entanglement beyond pairs, and the connection to lattice gauge theory. The phase boundary sweep has been turned into concrete computational maps (Phase Diagrams A, B, C). The reference implementation has committed to concrete constructions for τ_{g,ij} and Q_C that §II.4 previously left open; the sim's results should be read as specific to these choices.
 
 ### II.8.7 Summary
 
@@ -303,10 +339,10 @@ The reference implementation realises §II.2–§II.5 as a computable simulator 
 
 ## II.9 Deferred Extensions
 
-A few specific research programmes the framework motivates without completing:
+The Lagrangian derivation of §II.5 gives the Hamiltonian its structural foundation: the equilibrium limit of an instantaneous cost functional over conversational trajectories. What remains open is the dynamical content — the specific mechanisms that generate those trajectories. A few specific research programmes:
 
-- Explicit Lindblad dynamics for joint wanting under environmental coupling, formalising the decoherence term structurally rather than phenomenologically.
-- The analytical location of the phase critical point as a closed-form function of (N, μ, ν, population QDiv distribution, intent-distribution breadth). The qualitative structure of the boundary is clear; the closed-form analytical shape is not.
+- **Explicit Lindblad operators for frame pressure and conversational decoherence.** The Lagrangian's decoherence term γ·S(ρ) penalises entropy growth but does not specify *how* the entropy grows. The Lindblad master equation ρ̇ = −i[H_int, ρ] + Σ_k (L_k ρ L_k† − ½{L_k†L_k, ρ}) would specify the jump operators L_k — the concrete mechanisms by which frame pressure, attention drift, and environmental noise act on a joint state. These are empirical: they would need to be fitted to observations of real conversations. Once specified, the Lindblad dynamics would generate the trajectories the Lagrangian scores, and the equilibrium limit could be checked against the Hamiltonian the thesis derives. Any disagreement would identify whether the Lagrangian, the operators, or the equilibrium assumption needs correction.
+- The analytical location of the phase critical point as a closed-form function of (N, μ, ν, γ, population QDiv distribution, intent-distribution breadth). The qualitative structure of the boundary is clear; the closed-form analytical shape is not. The Lagrangian derivation suggests that the critical point is where the action changes sign — where the marginal conversation switches from net-positive to net-negative — which may yield a sharper characterisation than the current numerical phase diagrams.
 - Multi-body entanglement for team-level collaboration beyond pairs — a substantially harder problem because multi-partite entanglement has a much richer classification than bipartite.
 - A specific measurement operator for alignment-as-event. Part II identifies the target state τ_{g,ij} (the entangled joint wanting the measurement event acts on) but does not specify the full POVM or projective measurement that produces the realised deal. Specifying this operator would complete the formal content of "alignment-as-event is a measurement event in the formal sense" from §II.4.
 - The connection between the path-cost Hamiltonian and lattice gauge theory, which would suggest a physics-style perspective on economic dynamics.
