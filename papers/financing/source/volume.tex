@@ -1,0 +1,98 @@
+% !TEX program = xelatex
+% Compile twice from paper/. The sibling figures/ directory contains vector artwork.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=25mm,bottom=23mm,headheight=22pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,graphicx,array,tabularx}
+\usepackage{fontspec,unicode-math}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}[Scale=.91]}{\setsansfont{Latin Modern Sans}[Scale=.94]}
+\setmathfont{Latin Modern Math}[Scale=.968]
+\usepackage{fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{102E43}
+\definecolor{textc}{HTML}{172E3C}
+\definecolor{quiet}{HTML}{476074}
+\definecolor{sea}{HTML}{006B65}
+\definecolor{light}{HTML}{BECED0}
+\definecolor{copper}{HTML}{A44323}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true]{hyperref}
+\defaultfontfeatures{Ligatures=TeX}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}YIELDFABRIC\enspace\textcolor{light}{/}\enspace\textcolor{quiet}{THE ALIGNMENT ECONOMY}}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\familydefault}{\rmdefault}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.0pt plus .5pt minus .5pt}
+\renewcommand{\baselinestretch}{1.045}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlist[itemize]{leftmargin=14pt,topsep=1pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=19pt,topsep=1pt,itemsep=2pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{18.2}{21.8}\selectfont}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{12.4}{14.3}\selectfont\color{sea}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\pr}[2]{\par\vspace{2pt}{\sffamily\bfseries\color{sea}#1.\enspace}{\bfseries\color{ink}#2}\par\nopagebreak}
+\newcommand{\capn}[2]{\par\nopagebreak{\small\color{quiet}\textsf{\bfseries\color{sea}#1.}\enspace #2\par}}
+\newcommand{\fig}[1]{\par\vspace{3pt}\centerline{\includegraphics[width=.975\linewidth]{../figures/#1.pdf}}\nobreak}
+\newcommand{\note}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\td}{\mathrm d}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\tb}{\par\vspace{1pt}\begingroup\small\sffamily\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}\centering}
+\newcommand{\te}{\par\endgroup}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\body}{\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\dotg}{\dot{\bar g}}
+
+\newcommand{\bh}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\dtab}{\par\vspace{3pt}\begingroup\small\sffamily\renewcommand{\arraystretch}{1.21}\setlength{\tabcolsep}{4pt}\centering}
+\newcommand{\src}[1]{\par\vfill\noindent\textcolor{light}{\rule{\linewidth}{.5pt}}\par\noindent{\footnotesize\color{quiet}#1\par}}
+\newcommand{\aj}[1]{\mathop{\rm #1}}
+\newcommand{\unit}[1]{\mathrm{#1}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\booktitle}{Financing the alignment economy}
+\newcommand{\running}{Foundations}
+\newcommand{\serie}{0}
+\hypersetup{pdftitle={Financing the alignment economy},pdfsubject={Investment, innovation and liquidity in human networks. A continuation of the YieldFabric thesis, Parts IV to VI},pdfauthor={YieldFabric research series},bookmarksopen=true,bookmarksopenlevel=0,bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}\running}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}\booktitle\quad\textcolor{light}{/}\quad Parts IV--VI}
+\renewcommand{\theHsection}{\serie.\arabic{section}}
+\renewcommand{\thesection}{\serie.\arabic{section}}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{17.2}{20.3}\selectfont}{\color{sea}\thesection}{.6em}{}
+\newcommand{\anchorhere}[1]{\phantomsection\hypertarget{#1}{}\label{pg:#1}}
+\newcommand{\go}[2]{\hyperlink{#1}{#2}}
+\newcommand{\cross}[2]{\hyperlink{#1.#2}{\S#1.#2}}
+\newcommand{\atpage}[1]{\hyperlink{#1}{p.\,\pageref*{pg:#1}}}
+\newcommand{\norm}{\fontsize{12.1}{16.3}\selectfont\body}
+\newcommand{\airy}{\fontsize{12.5}{17.2}\selectfont\body}
+\newcommand{\compact}{\fontsize{11.9}{15.7}\selectfont\body}
+\newcommand{\startleaf}[4]{\clearpage\gdef\running{#3}\airy\pdfbookmark[#1]{#4}{bm#2}\anchorhere{#2}{\sffamily\bfseries\fontsize{20.2}{24}\selectfont\color{ink}#4\par}\vspace{4pt}}
+\newcommand{\startpart}[3]{\clearpage\renewcommand{\serie}{#1}\setcounter{section}{0}\gdef\running{#1\enspace /\enspace #2}\norm\pdfbookmark[0]{#1. #2}{bm#1}\anchorhere{#1}{\sffamily\bfseries\small\color{sea}PART #1\quad\textcolor{light}{/}\quad THE ALIGNMENT ECONOMY AND HUMAN QUANTUM DIVERSITY\par}\vspace{5pt}
+{\sffamily\bfseries\fontsize{26.6}{30}\selectfont\color{ink}#2\par}
+{\sffamily\fontsize{14.2}{18}\selectfont\color{sea}#3\par}\vspace{5pt}}
+\renewcommand{\sect}[1]{\clearpage\norm\section{#1}\anchorhere{\serie.\arabic{section}}}
+\newcommand{\stripe}[1]{\par\vspace{6pt}{\sffamily\bfseries\color{sea}\fontsize{12.4}{14}\selectfont #1\par}\vspace{-2pt}}
+\newcommand{\entry}[3]{\noindent\hyperlink{#1}{\makebox[.158\linewidth][l]{\textsf{\color{sea}#2}}\textcolor{ink}{#3}\hfill\textsf{\bfseries\pageref*{pg:#1}}}\par}
+\newcommand{\divider}{\par\vspace{2pt}\textcolor{light}{\rule{\linewidth}{.5pt}}\par\vspace{1pt}}
+\begin{document}\body\color{textc}\norm
+\thispagestyle{empty}
+\pdfbookmark[0]{Financing the alignment economy}{cover}
+\AddToHookNext{shipout/background}{\put(0,-\paperheight){\includegraphics[width=\paperwidth,height=\paperheight]{../figures/cover.pdf}}}
+\null
+\input{front}
+\input{IV}
+\input{V}
+\input{VI}
+\input{close}
+\input{notes}
+\end{document}

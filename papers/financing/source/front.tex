@@ -1,0 +1,133 @@
+\startleaf{0}{contents}{Contents}{Contents}
+{\setlength{\parskip}{2.1pt}\fontsize{11.8}{15}\selectfont
+\stripe{Foundations}
+\entry{argument}{}{Why keep capital available?}
+\entry{original}{}{How the original thesis measures alignment}
+\entry{ledger}{}{One ledger for the three parts}
+\entry{guide}{}{A guide to rates, claims and units}
+\divider
+\stripe{\go{IV}{IV\quad From agreements to capital}}
+\entry{IV}{Overview}{Investment, liquidity and the price of time}
+\entry{IV.1}{1--5}{Negotiation, shared intent and meeting order}
+\entry{IV.6}{6--11}{Joint demand, investment and the option to wait}
+\entry{IV.12}{12--14}{Debt, equity and the limits of a single rate}
+\entry{IV.15}{15--19}{A receivables market from losses to executable quotes}
+\entry{IV.20}{20--25}{Funding timing, model comparisons and tests}
+\divider
+\stripe{\go{V}{V\quad Financing discovery}}
+\entry{V}{Overview}{How networks learn and auction liquidity}
+\entry{V.1}{1--4}{Goal formation, a pilot and a second conversation}
+\entry{V.5}{5--8}{Innovation returns, antifragility and the real rate}
+\entry{V.9}{9--14}{Which invoices clear and who pays for wider access?}
+\entry{V.15}{15--18}{Selling scarce capacity and financing the next trial}
+\divider
+\stripe{\go{VI}{VI\quad Pricing the last dollar}}
+\entry{VI}{Overview}{An endogenous rate for an open network}
+\entry{VI.1}{1--5}{Budgets, residual funding and the cost of completion}
+\entry{VI.6}{6--9}{Outside supply, marginal cost and average price}
+\entry{VI.10}{10--12}{Feedback, instability and the value of verification}
+\entry{VI.13}{13--18}{Auction bands, strategic bidding and protocol design}
+\divider
+\stripe{Synthesis and supporting material}
+\entry{joint}{}{Financing discovery with outside capital}
+\entry{case}{}{One invoice through the protocol}
+\entry{end}{}{What the network should optimise}
+\entry{checks}{}{Verification and sources}
+\entry{supplement}{}{Computational supplement}
+}
+\src{Select an entry to jump to that page. The PDF outline lists individual sections. References such as §IV.8 name the part and its local section. All chapters share continuous page numbers.}
+
+\startleaf{0}{argument}{Foundations}{Why keep capital available?}
+A producer has a full order book and a customer who pays in 45 days. A carrier has spare space on the return trip. A conversation starts with the price of moving goods. It ends with a proposal to recover and reuse the customer's packaging.
+
+There are now three different reasons to supply money. The producer needs to bridge a known payment date. Someone has to bear the loss if the customer defaults. And the partners need a small experiment to learn whether the new service is worth building. A financier might reasonably support any one of these activities and decline the other two.
+
+\sub{The question inherited from the thesis}
+In \emph{The Alignment Economy and Human Quantum Diversity}, Arturo Rodriguez asks what people can come to want through interaction. His starting point changes the financial problem. Committing all available resources to the projects visible today can remove the ability to act on a more valuable project that tomorrow's conversation makes possible.
+
+The argument of this volume is that the timing, dependence and discoverability of agreements can change the value of liquid capital. We develop this claim in three steps.
+
+\sub{IV\quad What is a unit of flexibility worth?}
+Model who meets whom and which proposals receive consent. Choose how much to invest and how much to leave available. The resulting exchange value between goods today and goods later gives a real interest rate. The distribution of outcomes still matters when pricing claims.
+
+\sub{V\quad Can a conversation be an investment?}
+Let a pilot change which agreements people can propose next. Its value includes the right to act on what is learned. The experiment also asks when wider variation in outcomes helps, who pays for an additional loan and whether auction proceeds can sustain further search.
+
+\sub{VI\quad How much outside capital should enter?}
+Before a promise, weigh the value of one more funded use against its full cost. After a promise, compare ways to provide the agreed amount on time. These decisions use different information. A cheap auction can leave an expensive shortfall.
+
+\src{This is a research continuation of the original thesis, version 1.0.2026. The arguments, assumptions and worked examples needed here are stated in this volume. The numerical results come from synthetic economies. No observed loan performance or live pricing recommendation is implied.}
+
+\startleaf{1}{original}{Foundations}{How the original thesis measures alignment}
+\sub{Part I\quad The participants can change the goal}
+Two people can differ in skill while agreeing completely on the job. They can also interpret the same situation differently enough to change what the job should be. The second kind of diversity matters when the goal itself is still forming. A hierarchy can organise delivery of known tasks while filtering out the encounters that would reveal new ones.
+
+Consider three people A, M and B. Routing a request through M takes two steps. A direct link takes one, costs something to maintain and permits a conversation that might alter the proposal. Whether to maintain it depends on how often the pair needs it, what they might discover and the cost of keeping it open.
+
+\sub{Part II\quad Two ways to score the network}
+Let $C$ be the active links of a connected graph on people $\Phi$. For a goal $g$, let $P(g)$ be its weight in a probability distribution of goals and $w_{ij}^{(g)}$ the importance of coordinating pair $i,j$. Part II evaluates a weighted loss
+\[
+ \mathcal D(C)=\sum_g P(g)\sum_{i<j}w_{ij}^{(g)}\,\ell_{ij}^{(g)}(C).
+\]
+For routing, $\ell$ is shortest-path distance. For lost alignment potential, $\ell=1-Q_C(i,j;\Phi,g)$, where $Q_C$ is a normalised score for reaching a goal-compatible joint state along the best path. A graph can do well on one criterion and poorly on the other. A concentrated set of needs may justify few links. Broader needs can make additional links worthwhile.
+
+The thesis adds link maintenance and a term measuring incompatibility of interpretive frames. The latter cancels when frames and people are fixed. Diversity can still affect how meetings unfold. In \cross{IV}{3} we separate the score for a completed configuration from an operator that generates a meeting. In \cross{IV}{7} we choose a new criterion for comparing dated resource allocations.
+
+\sub{Part III\quad What the machine may do}
+Two humans use a shared conversational system to test possible terms. An AI agent can translate, remember the sequence, check resources and compare funding plans. Its optimisation needs a mandate. The parties determine what they accept. A modelled probability of consent cannot authorise a transaction.
+
+\src{The original argument is developed in §§I.4--10, II.2--6, II.8--9 and III.1--4. We use its quantum formalism as a representation of context and meeting order. A classical process that preserves the same relevant history can reproduce the decisions in these examples.}
+
+\startleaf{1}{ledger}{Foundations}{One ledger for the three parts}
+We can carry a single question through all three parts. How much would an extra unit of a real good today be worth in goods delivered at maturity? The underlying calculation has two dates, with 45 days between them. A household represents the agreed objective of the network for this experiment.
+
+\sub{What enters the ledger}
+There are 100 goods at each date before decisions. The household invests $K$ in an existing activity and keeps $L$ available for ordinary agreements. Each of $N$ approved opportunities can use .10 units. A trial may require $D$ goods set aside today. Its net outcome $X$ is measured in illustrative dollars, scaled by $\xi=.001$ goods per dollar. An outside source may supply $x$ goods today against certain repayment $P(x)$.
+\[
+\begin{aligned}
+ c_0&=100+x-K-L-D,\\
+ c_1&=100+1.02K-.025K^2+L+.012\min(L,.10N)\\
+    &\quad+D+\xi X-P(x).
+\end{aligned}
+\]
+Capital returns once. The term $D+\xi X$ releases unused research funds and credits the operating result after actual expenses. Under free deferral $D=0$ and the same net payments fall due at settlement. Choose $0\le K,x\le .5$ and $0\le L\le .30$ to maximise $\log c_0+\E\log c_1$ for each allowed programme.
+
+\sub{How to read each experiment}
+\dtab\begin{tabularx}{\linewidth}{@{}P{32mm}L@{}}
+\toprule\bh{Experiment}&\bh{Which decisions and risks are present?}\\\midrule
+\go{IV.7}{IV.7--9}&Set $x=D=X=0$. Vary the order and dependence of approvals. The probability of using reserves changes.\\
+\go{V.8}{V.8}&Keep $x=0$. Add a pilot and a possible second project. Even without a pilot a shock can damage resources.\\
+\go{VI.7}{VI.7--9}&Set $D=X=0$. Outside capital changes the amount available today and creates a bill at maturity.\\
+\go{joint}{Joint calculation}&Choose investment, reserve, imports and a research mandate together. Compare the timing of the research outlay.\\
+\bottomrule\end{tabularx}\te
+
+\sub{Where the ledger ends}
+The household's rate is a valuation of real goods. The receivables experiments work in dollars and add fees, default, recovery and actual terms of simulated offers. They test whether a set of commitments can be fulfilled at a mutually acceptable cost.
+
+\src{The common ledger fixes the numerical case to make comparisons easy. The general derivation in §IV.7 allows other endowments and time preferences. A direct link between the real rate and an investor's available choices is an additional hypothesis, tested in §IV.19.}
+
+\startleaf{1}{guide}{Foundations}{A guide to rates, claims and units}
+The word \emph{rate} has several meanings in a funding discussion. To pin down which is intended, identify the claim, whose opportunity is being valued, and when the money changes hands.
+
+\dtab\begin{tabularx}{\linewidth}{@{}P{36mm}L@{}}
+\toprule\bh{Quantity}&\bh{Economic meaning}\\\midrule
+Real shadow rate $r^*$&A marginal exchange of current consumption for certain future consumption under the specified objective.\\
+Outside rate $o_i$&The return provider $i$ can obtain elsewhere on comparable terms, assumed available in the experiment.\\
+Minimum coupon $k_j$&The promised coupon that satisfies the participation condition for layer $j$ after risk, payment and capacity costs.\\
+Supplier rate $u$&The cost of receiving the net advance now in exchange for the invoice face value at the end of the term.\\
+Clearing rate&An outcome of offered quantities, eligibility, matching and settlement. Different layers may clear at different rates.\\
+Blended cost&The cost across sources, weighted by principal for a common term, including any standby fees that apply.\\
+Marginal cost&The change in the entire funding bill for an extra unit. It can include increases on units already in the same auction.\\
+\bottomrule\end{tabularx}\te
+
+\sub{Moving between units}
+Throughout, $T=45/365$ years and $\delta=T/10^4$. One annual basis point (bp) costs $\delta$ per dollar of principal over the term. The annual readings of a given real return satisfy
+\[
+ R=1+r^*T,\qquad r_H=\frac{R-1}{\delta}=10^4r^* .
+\]
+Here $R$ is the gross real return over the term. The two annual readings are a decimal and basis points. For instance, 5.8349\% and 583.49 bp describe the same annual rate.
+
+\sub{Local notation}
+In the real allocation $Q_n$ is a state weight, $A$ is the price of a sure unit, and $d$ is demand per approval. In procurement $Q$ is a funding amount and $A(G)$ is an average cost on gap $G$. The dollar loss charge $H$ in the invoice book differs from the pool budget $H$ in §VI.2. The trial shock $a$ and the outside supply intercept $a$ belong to different experiments. In the joint calculation we call the latter $s$.
+
+\src{A venture equity fraction, a target after-risk yield on first-loss capital and a promised debt coupon give different rights. No conversion of units makes these claims interchangeable. The payoff waterfall is developed in §IV.12.}

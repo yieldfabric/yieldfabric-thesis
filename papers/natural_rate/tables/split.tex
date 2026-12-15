@@ -1,0 +1,20 @@
+% Written by the Rust program natrate_tables (crate yfm-natrate).
+% Do not edit by hand: rerun the program.
+\tb
+\begin{tabularx}{\linewidth}{@{}Llrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{Log one-year rate} & \multicolumn{2}{c}{Longer yields}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+\textbf{Economy} & \textbf{Quotas} & $\delta r_0$ & $\delta y_0$ & $\delta_x$ & $\delta_s$ & $\delta_p$ & \textbf{2 years} & \textbf{Limit}\\
+\midrule
+$K=10\%$ (benchmark) & binds / binds & $-0.47$ & $-0.45$ & $-0.45$ & $0.00$ & $0.00$ & $+2.98$ & $+2.68$\\
+$K=12\%$ & binds / binds & $-0.33$ & $-0.32$ & $-0.32$ & $0.00$ & $0.00$ & $+3.59$ & $+2.89$\\
+$K=13\%$ & slack / binds & $+4.02$ & $+3.90$ & $-0.02$ & $+11.64$ & $-7.72$ & $+8.72$ & $+3.22$\\
+$K=14\%$ & slack / binds & $-6.80$ & $-6.63$ & $-0.02$ & $+11.71$ & $-18.31$ & $+5.80$ & $+3.35$\\
+$K=16\%$ & slack / slack & $-14.09$ & $-13.81$ & $-0.02$ & $+11.75$ & $-25.53$ & $+3.80$ & $+3.43$\\
+\midrule
+Costly search, Section~\ref{sec:robust} & slack / slack & $+55.85$ & $+53.82$ & $-0.04$ & $+27.03$ & $+26.84$ & $+37.16$ & $+1.68$\\
+$\gamma=2$, $K=6\%$ & binds / binds & $-1.73$ & $-1.66$ & $-1.66$ & $0.00$ & $0.00$ & $+2.78$ & $+4.09$\\
+$\gamma=2$, $K=10\%$ & slack / binds & $-19.83$ & $-19.32$ & $-0.52$ & $+13.78$ & $-32.58$ & $+2.94$ & $+6.37$\\
+\bottomrule
+\end{tabularx}\te

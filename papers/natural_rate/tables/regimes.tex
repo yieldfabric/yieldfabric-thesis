@@ -1,0 +1,29 @@
+% Written by the Rust program natrate_tables (crate yfm-natrate).
+% Do not edit by hand: rerun the program.
+\tb
+\begin{tabularx}{\linewidth}{@{}Llrrrrr@{}}
+\toprule
+\textbf{Quota} & \textbf{Risk aversion} & \textbf{Pairs} & \textbf{Rate falls} & \textbf{Flat} & \textbf{Rises} & \textbf{Median (bp)}\\
+\midrule
+Binds in both states & $\gamma=1$ & 237 & 224 & 13 & 0 & $-0.69$\\
+ & $\gamma=2$ & 139 & 128 & 11 & 0 & $-1.74$\\
+ & $\gamma=4$ & 35 & 32 & 3 & 0 & $-3.19$\\
+ & All & 411 & 384 & 27 & 0 & $-1.19$\\
+\midrule
+Binds in the legacy state only & $\gamma=1$ & 4 & 0 & 0 & 4 & $+2.77$\\
+ & $\gamma=2$ & 2 & 0 & 0 & 2 & $+20.21$\\
+ & All & 6 & 0 & 0 & 6 & $+7.18$\\
+\midrule
+Legacy limit changes status & $\gamma=1$ & 6 & 3 & 0 & 3 & $+4.17$\\
+ & $\gamma=2$ & 6 & 1 & 0 & 5 & $+6.31$\\
+ & $\gamma=4$ & 2 & 2 & 0 & 0 & $-3.99$\\
+ & All & 14 & 6 & 0 & 8 & $+2.25$\\
+\midrule
+Slack in the legacy state & $\gamma=1$ & 139 & 95 & 0 & 44 & $-8.93$\\
+ & $\gamma=2$ & 216 & 183 & 0 & 33 & $-50.57$\\
+ & $\gamma=4$ & 266 & 257 & 0 & 9 & $-127.17$\\
+ & All & 621 & 535 & 0 & 86 & $-51.30$\\
+\midrule
+All pairs with search &  & 1,052 & 925 & 27 & 100 & $-5.89$\\
+\bottomrule
+\end{tabularx}\te

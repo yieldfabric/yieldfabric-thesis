@@ -1,0 +1,4 @@
+# Working notes behind the literature surveys in reports/. They quote the
+# surveyed papers at length, so they stay on the author's machine and out of
+# the repository. The surveys themselves, in reports/, are committed.
+research_notes/

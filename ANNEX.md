@@ -192,7 +192,7 @@ The following terms are defined by the thesis rather than inherited from quantum
 
 ### Intent distribution P(g)
 
-**(framework)** A probability distribution over goals, representing how the population's wanting is distributed across its active objectives. Narrow P(g) concentrates on few goals (tree-favourable regime); broad P(g) activates many goals simultaneously (graph-favourable regime). §II.5; §II.6.
+**(framework)** A probability distribution over goals, representing how the population's wanting is distributed across its active objectives. Narrow P(g) concentrates on few goals (tree-favourable regime); broad P(g) activates many goals simultaneously (graph-favourable regime). §II.5; §II.6. §II.16 shows that the quantity that decides between the two is the detour of demand off the tree, for which breadth is a proxy. P(g) covers the goals that are known when a structure is chosen; §II.6 adds the share of work on goals that are not yet known (see [Known work and new work](#known-work-and-new-work)).
 
 ### Pair-importance weights w_{ij}^(g)
 
@@ -213,6 +213,112 @@ The following terms are defined by the thesis rather than inherited from quantum
 ### Legendre transform
 
 **(QI standard / classical mechanics)** The mathematical operation that converts a Lagrangian (a function of state and velocity) into a Hamiltonian (a function of state and momentum). The conjugate momentum is π = ∂L/∂ρ̇, and the Hamiltonian is H = Tr[π·ρ̇] − L. In the thesis's Lagrangian, the kinetic terms cancel identically (because L is linear in ρ̇), giving H = μ·Tr[ρ] + γ·S(ρ) — maintenance plus coherence penalty. §II.5.
+
+---
+
+### Capital-extension notation (§II.14)
+
+The following terms are introduced by the working extension [§II.14, The Price of an Agreement](PART_II_CAPITAL.md). They are standard in asset pricing or quantum measurement theory unless marked as thesis-specific.
+
+### Stochastic discount factor m_ω
+
+**(asset pricing)** Today's value of one unit of the good delivered in outcome ω, per unit of probability. For a household with utility u and time preference β, m_ω = β·u′(c_{later,ω})/u′(c_today). The price of any payoff Z is 𝒫[Z] = Σ_ω p_ω·m_ω·Z_ω, and the price of a certain unit is D = 𝒫[1]. The safe rate over a period is 1/D − 1. §II.14 §5.
+
+### State-price operator Π_a
+
+**(thesis-specific)** The diagonal operator Π_a = Σ_ω m_ω·Tr(ρ⁻E_ω)·|ω⟩⟨ω| on the record of outcomes, where ρ⁻ is the state of intent just before the decision under terms a and {E_ω} are the effects of the joint measurement. The price of a recorded payoff Ẑ is Tr(Π_a·Ẑ). It carries the whole dependence of prices on intent: two descriptions of intent with the same outcome probabilities give the same Π_a and therefore the same prices. §II.14 §7, §4A.
+
+### Opportunity price λ_j / capacity value ψ
+
+**(mathematical programming)** The multiplier on a resource constraint: the present value of the agreements that one more unit of resource j would have made feasible. ψ is its value at the current balances; λ_j is its average along the path of a finite commitment (the Aumann–Shapley allocation), so that the cost of locking x is T·Σ_j x_j·λ_j. Units: present dollars per dollar-year. A funder's required return on a fully performing claim satisfies 1 + r_j·T = (1 + r_0·T)(1 + λ_j·T). §II.14 §5C, §6, §10.
+
+### Tranche loss operator
+
+**(structured finance)** For a residual loss L̂ and a layer that absorbs losses between an attachment point a and a detachment point d, ℓ̂_{[a,d]} = (L̂ − a·I)₊ − (L̂ − d·I)₊. The operators of consecutive layers telescope to L̂, so no dollar of loss is dropped or counted twice. §II.14 §9.
+
+### Instrument (quantum instrument) / Lüders update
+
+**(QI standard)** A measurement described together with the state it leaves behind: a set of Kraus operators {K_o} with Σ_o K_o†K_o = I, outcome probabilities p_o = Tr(K_o ρ K_o†) and post-outcome states K_o ρ K_o†/p_o. When each K_o is a projector the update is the Lüders rule. §II.14 §3 uses a general instrument for a signature; §4A uses a two-outcome instrument K_yes = P₊ + √(1−κ)·P₋, K_no = √κ·P₋ for the commitment to one term, with sharpness κ.
+
+### Order effect
+
+**(decision theory)** A dependence of the distribution of answers on the sequence in which questions are asked. Non-commuting instruments produce one; so does any classical state that is updated by each answer. An order effect alone therefore does not discriminate between the two descriptions. §II.14 §4A.
+
+### QQ equality
+
+**(quantum cognition)** For two yes/no questions A and B asked in both orders with both answers recorded, p_AB(yes,no) + p_AB(no,yes) = p_BA(yes,no) + p_BA(no,yes). It holds for projective (sharp) measurements in any state and any dimension, with no free parameter. It also holds for published classical models in which the second answer repeats or reverses the first symmetrically (Kellen, Singmann & Batchelder 2018; Costello & Watts 2018), for sharp tests with a symmetric loss of coherence between them, and for an unbiased response error. It fails for instruments whose "yes" and "no" are not mirror images, and for classical models in which the carry-over depends on which question came first. Passing it is therefore not evidence of quantum structure. Wang, Solloway, Shiffrin & Busemeyer (2014). §II.9; §II.14 §4A, §16A; `papers/01_order_tests_methods.md`.
+
+### Reciprocity
+
+**(quantum cognition)** For sharp tests onto single directions, the probability of agreeing B after agreeing A equals the probability of agreeing A after agreeing B (both are |⟨a|b⟩|²). It fails when pairs differ in their frames, even if every pair is sharp, and under response error. Together with the QQ equality it supports sharp commitments in a population of similar pairs; a classical model in which the second answer agrees with the first with a fixed probability passes both. Boyer-Kassem, Duchêne & Guerci (2016) find that most survey data sets fail it. §II.14 §4A, §16A.
+
+### Dispersion response 𝒜(d)
+
+**(thesis-specific, after Taleb and Douady)** The second difference 𝒜(d) = ½[J(+d) + J(−d)] − J(0) of a value J in a named disturbance d. Positive values mean that a mean-preserving spread of that disturbance raises expected value. On a fixed discount curve, the value of an economy that chooses which agreements to make is convex in every payoff coefficient, so 𝒜 ≥ 0 for payoffs; for capacity limits the sign is not determined. §II.10; §II.14 §5F, §17.
+
+### Real-rate notation (§II.15)
+
+The following terms are introduced by the working extension [§II.15, Search, Implementation and the Real Rate](PART_II_NATURAL_RATE.md). They are standard in growth theory or asset pricing unless marked.
+
+### Implementation x / search d / capacity K
+
+**(growth theory)** The shares of a year's output spent on improving the technology in use (x) and on looking for a better one (d), limited by x + d ≤ K. Consumption takes the rest. When the limit binds, search displaces implementation one for one. §II.15 §1.
+
+### Opening probability p(d) and procedure quality q
+
+**(thesis-specific)** p(d) = q·(1 − e^(−αd)) is the chance that search d makes the better technology available next year. q is the probability that the parties' negotiation produces a new direction that can be verified, and α is the efficiency of verification. The economy uses q as a number; any procedure with the same q gives the same allocation and prices. §II.15 §§1–2.
+
+### Premium for being open Δ
+
+**(dynamic programming)** The difference between the normalised values of the open and legacy states. It equals the yearly advantage of the open state divided by S + βp, where S = 1 − βφ and φ is the chance that an opening survives a year. It is the only channel through which search pays. A better procedure lowers it. §II.15 §§3–4.
+
+### Gestation lag
+
+**(growth theory)** The time between finding a technology and being paid by it. In §II.15 it is one year: an opening found this year raises output the year after next. A real bond that matures inside the lag is repaid before the opening can raise output, which is why only the one-year yield falls. §II.15 §§6–7.
+
+### Limiting yield y_∞
+
+**(asset pricing)** The yield on a real bond of very long maturity. With a finite number of states it equals minus the logarithm of the largest root of the matrix of one-year state prices (Backus, Gregory & Zin 1989; Martin & Ross 2019). §II.15 §8.
+
+### Entropy of the pricing kernel / permanent component
+
+**(asset pricing)** For a positive random variable X, L(X) = log E[X] − E[log X]. The permanent component of the pricing kernel is the kernel rescaled by the eigenvector of the state-price matrix so that its conditional mean is one. The stationary mean of the one-year log rate less the limiting yield equals the mean entropy of the permanent component less that of the kernel (Alvarez & Jermann 2005; Backus, Chernov & Zin 2014). §II.15 §8.
+
+### Structure notation (§II.16)
+
+The following terms are introduced by the working extension [§II.16, When a Hierarchy Is the Right Structure](PART_II_HIERARCHY.md).
+
+### Demand W_ij
+
+**(framework)** The pair-importance weight of i and j averaged over goals: W_ij = Σ_g P(g) · w_ij^(g). The first measurement depends on the distribution over goals only through this table. With every goal scaled to a mean pair weight of one, total demand equals the number of pairs, and μ is the cost of a link measured against sending an average pair's coordination one step further. §II.16 §2.
+
+### Detour and coverage
+
+**(framework)** The detour of a tree is the demand on pairs that are not tree links, each weighted by its extra steps along the tree. A tree costs more than the complete graph by its detour less μ times the links it saves. The coverage of a tree is the share of demand that lies on its own links. A star beats the complete graph exactly when its coverage exceeds 1 − μ(N − 2)/N. §II.16 §3.
+
+### Leader goal
+
+**(framework)** A goal that needs one person aligned with each of the others. With one such goal per person, the cheapest tree is the star on the most likely leader, and it beats the complete graph when that goal has probability above 1 − μ(N − 1)/N. §II.16 §4.
+
+### Lateral link and the threshold rule
+
+**(network design)** A link that is not a reporting line. Every cheapest structure links every pair whose demand exceeds μ, and no structure costs less than Σ min(W_ij + μ, 2·W_ij). §II.16 §7.
+
+### Cut tree
+
+**(combinatorial optimisation)** A tree on the people in which the smallest link weight on the path between two of them equals the smallest total demand that must be cut to separate them (Gomory & Hu). It is the tree that minimises demand times path length when all links have the same length (Hu 1974). §II.16 §3.
+
+### Known work and new work
+
+**(framework)** Known work is work on goals that exist when a structure is chosen. Each such goal names the pairs it needs, and its cost is demand times path length, the first measurement. New work is work on goals that do not exist yet. A structure cannot be fitted to them, and their cost is the part of an agreement that two people cannot form through the links they have, the second measurement. The distinction is close to that between exploitation and exploration in the study of organisations (March 1991). §II.6; §II.16 §8A.
+
+### Share of new work (λ) and the forming gap
+
+**(framework)** λ is the share of a population's work that is new. The forming gap G is what a hierarchy fails to form of the new work, less what the complete network fails to form. A hierarchy whose known work has detour D saves L links against the complete network, and the two cost the same at λ* = (μL − D)/(G − D). When D < μL < G the hierarchy is cheaper while λ is below λ*. When G < μL < D it is cheaper while λ is above λ*. §II.16 §8A.
+
+### Reporting line and peer link
+
+**(framework)** The two kinds of link in a structure. A reporting line is lowered in quality by [frame pressure](#frame-pressure). A peer link is not. In the reference implementation both cost the same to keep, so a reporting line is never the better link, and a hierarchy's only saving is that it has few links. §II.8.1; §II.16 §8A.
 
 ---
 

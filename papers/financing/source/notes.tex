@@ -1,0 +1,83 @@
+\startleaf{0}{checks}{Technical notes}{How the calculations were checked}
+\norm
+\sub{IV\quad Agreements and capital}
+Apply the pair maps in \cross{IV}{3}, form the count probabilities in \cross{IV}{6} and solve \cross{IV}{8} for each schedule. At fixed $L$, maximise over $K$ using its derivative and endpoints. Check all reserve knots and intervening intervals. Compare values after maintenance. In the invoice book integrate the credit losses, sort offers and enumerate the provider subsets.
+\begin{itemize}
+\item Symbolic matrices verify both paths, all six three-edge orders, the gap signs and the endpoints. Matrix exponentiation checks the rotation. The count effects sum to the identity and reproduce the scalar probabilities.
+\item An independent optimiser agrees within $6\times10^{-8}$ goods across 100 seeded economies. Finite differences recover the gross return within $2\times10^{-9}$. A linear programme and 101 mixtures check the bounds in \cross{IV}{14}.
+\item Independent integration checks the credit charge. The market tests include costs, ticks, strategic bids and timing. The first lab covers 924 economic states and 2,387 feasible schedule rows.
+\end{itemize}
+
+\sub{V\quad Discovery and auctions}
+Backward induction on the event tree agrees with direct formulas. The checks cover the generator, 20 marginal-rate identities by finite differences, 2,048 readiness states and 120 full-book pairings. Order statistics and numerical integration provide independent checks on the scarce-block sale. The measured return on discovery depends on the specified opportunity set, cash timing and damage function.
+
+\sub{VI\quad External supply and feedback}
+An independent optimiser checks 96 allocation solutions. The stopping rule is compared with full affordable collection in 16,384 states. The pricing experiment separates calibration from evaluation on new draws. The stability experiment compares policies on the same random paths. Its intervals describe simulation uncertainty conditional on the inputs.
+
+\sub{Joint calculation}
+Across two shock sizes, two funding dates, five outside supply cases and five mandates, direct optimisation agrees within $10^{-7}$ goods for all 100 allocations. Twenty marginal endowment ratios agree to within .00002 bp. The separate controls recover the closed benchmark, the trial mandates and the open case without research. A second script checks the worked invoice and all 4,096 pairing comparisons.
+
+\src{The three original numerical studies and their lab tests were rerun for this edition. Their distributed outputs matched the respective SHA-256 manifests. Internal agreement checks arithmetic and implementation. External validity still requires observations of actual decisions, costs and performance.}
+
+\startleaf{1}{sources}{References}{Sources for the economic model}
+\sub{The original thesis}
+\link{https://github.com/yieldfabric/yieldfabric-thesis/tree/d7677dfa4a3e2f1d4689f0b154561d1515339f23}{Rodriguez, Arturo. \emph{The Alignment Economy and Human Quantum Diversity}. Version 1.0.2026.} This edition follows the three parts and annex at revision \texttt{d7677dfa}. Part I develops the alignment interpretation. Part II supplies the formal objects, score and channel. Part III describes the conversational setting.
+
+Sections II.2--5, II.8 and II.9 are especially relevant to the shift from a network comparison to an explicit sequence of meetings. The generator, the instrument recording consent, the dated allocation and the financing experiments are constructions of this continuation.
+
+\sub{Quantum channels and order}
+\link{https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information/quantum-channels/representations-of-channels}{IBM Quantum Learning, \emph{Channel representations}}, covers dilation and Kraus maps. \link{https://doi.org/10.1073/pnas.1407756111}{Wang, Solloway, Shiffrin and Busemeyer (2014), PNAS}, motivate testing quantitative restrictions across question orders. Their empirical setting differs from commercial negotiations.
+
+\sub{Valuation, liquidity and incomplete information}
+\link{https://www.federalreserve.gov/pubs/feds/2005/200533/200533pap.pdf}{Kim and Wright (2005), FEDS 2005-33, §2.1}, give marginal-utility identities for real and nominal pricing. \link{https://doi.org/10.1086/250001}{Holmström and Tirole (1998), \emph{Private and Public Supply of Liquidity}}, and \link{https://doi.org/10.1111/1540-6261.00415}{Kashyap, Rajan and Stein (2002), \emph{Banks as Liquidity Providers}}, provide context for future liquidity demand and shared reserves.
+
+\link{https://doi.org/10.1287/opre.50.2.358.424}{Bertsimas and Popescu (2002), \emph{On the Relation Between Option and Stock Prices}}, develop optimisation bounds on contingent claims. \link{https://doi.org/10.1016/j.insmatheco.2008.02.005}{Cousin and Laurent (2008), \emph{Comparison Results for Exchangeable Credit Risk Portfolios}}, address dependence and tranche payoffs. The bound in \cross{IV}{14} conditions on consent and an optimised reserve.
+
+\sub{Innovation and the value of learning}
+\link{https://doi.org/10.1162/003355398555595}{Weitzman (1998), \emph{Recombinant Growth}}, and \link{https://doi.org/10.1287/orsc.2.1.71}{March (1991), \emph{Exploration and Exploitation in Organizational Learning}}, motivate combining existing inputs and comparing exploration with production. \link{https://doi.org/10.1214/aoms/1177729032}{Blackwell (1953), \emph{Equivalent Comparisons of Experiments}}, provides a decision-theoretic benchmark for valuing information.
+
+\src{Titles and author names link to the cited works. All definitions and numerical inputs used to follow the worked examples are provided in the text. Citations identify intellectual starting points and comparisons.}
+
+\startleaf{1}{marketsources}{References}{Sources for market design and stability}
+\sub{Exposure to variation}
+\link{https://doi.org/10.1080/14697688.2013.800219}{Taleb and Douady (2013), \emph{Mathematical Definition, Mapping, and Detection of (Anti)Fragility}}, motivate a comparison of responses to dispersion. Part V specifies when decisions can be revised, what information is available and which losses must be charged before testing for an improvement.
+
+\sub{Collection, bidding and payment}
+\link{https://www.nobelprize.org/uploads/2020/09/advanced-economicsciencesprize2020.pdf}{Royal Swedish Academy of Sciences (2020), \emph{Improvements to Auction Theory and Inventions of New Auction Formats}}, discusses strategic equivalence across formats. \link{https://doi.org/10.1007/s10683-007-9169-x}{Katok and Kwasnica (2008), \emph{Time Is Money}}, study clock speed experimentally.
+
+\link{https://doi.org/10.1093/restud/rdu023}{Ausubel, Cramton, Pycia, Rostek and Weretka (2014), \emph{Demand Reduction and Inefficiency in Multi-Unit Auctions}}, Review of Economic Studies 81, 1366--1400. Strategic responses are one reason that comparing outcomes from identical offers does not establish which mechanism will attract the best offers.
+
+\sub{Institutional comparisons}
+\link{https://www.rbi.org.in/commonman/english/scripts/FAQs.aspx?Id=3138}{Reserve Bank of India, \emph{Trade Receivables Discounting System}, question 6}, describes financier bidding on accepted invoices. The \link{https://www.federalreserve.gov/monetarypolicy/files/TAFtermsandconditions.pdf}{Federal Reserve's \emph{Term Auction Facility Terms and Conditions}} give a historical example of common-price lending.
+
+\link{https://www.treasurydirect.gov/help-center/faqs/auction-faqs/}{US Treasury, \emph{FAQs about Auctions}}, describes awards tied to the highest accepted competitive rate, yield or discount margin. \link{https://www.bankofengland.co.uk/markets/using-the-iltr-guide-for-participants}{Bank of England, \emph{Using the ILTR}}, illustrates an operation with bids for quantities and spreads. These markets operate with their own mandates and collateral arrangements.
+
+\sub{Feedback and price limits}
+\link{https://doi.org/10.2307/1881734}{Ezekiel (1938), \emph{The Cobweb Theorem}}, Quarterly Journal of Economics 52, 255--280. The lagged adjustment mechanism in §§VI.10--11 is a form of cobweb dynamics. Its numerical bounds depend on the slopes in the model.
+
+\link{https://documents1.worldbank.org/curated/en/244551522770775674/pdf/WPS8398.pdf}{Ferrari, Masetti and Ren (2018), \emph{Interest Rate Caps: The Theory and The Practice}, World Bank Working Paper 8398}, review effects on credit access and fees. Retail price limits differ from the procurement rules in Part VI.
+
+\src{The auction examples isolate incentives and accounting effects. The cited institutional arrangements supply context. They do not establish the performance of a YieldFabric market.}
+
+\startleaf{1}{supplement}{Computational supplement}{Reproducing the research}
+The electronic edition contains one optional attachment, \texttt{YieldFabric-Research.zip}. The full argument, derivations and results can be read without opening it. To work with the simulation data, save the PDF locally and open the Attachments panel of a PDF reader that supports embedded files. Extract the archive into a new folder.
+
+\sub{Explore the three experiments}
+Under \texttt{series}, each folder is named for a part. Open the indicated page from its folder. These pages work offline and do not submit bids or connect to a financial service.
+
+\dtab\begin{tabularx}{\linewidth}{@{}lP{44mm}L@{}}
+\toprule\bh{Part}&\bh{Interactive file}&\bh{First comparison}\\\midrule
+IV&\texttt{Network-Lab.html}&Keep direct contact last. Switch between independent and bundled approvals. Watch reserve use.\\
+V&\texttt{Network-Lab.html}&Compare the value of a second conversation and the allocation protecting existing supplier quotes.\\
+VI&\texttt{Stability-Lab.html}&Compare the 600 bp target with the least-cost tested ceiling. Change the outside conditions.\\
+\bottomrule\end{tabularx}\te
+
+\sub{Run the numerical models}
+The archive includes the Python sources, fixed inputs, simulated tables, figure files and the source of this edition. Start with the top-level \texttt{README.md}. Reproduce each part from its own directory using Python with the listed dependencies. The optional lab checks also use Node.js. Run in a working copy because the scripts regenerate their output tables.
+
+In \texttt{integration}, \texttt{joint.py} solves the combined example and \texttt{invoice.py} checks the supplier calculation and the scope for alternative matches. The preferred allocations are in \texttt{selected.csv}. The file \texttt{joint.csv} retains all 100 candidate allocations so that a reader can verify the alternatives.
+
+\sub{Reading the results}
+The chapter tests cover model arithmetic and simulated actions. The tests of the interactive pages exercise calculations and rendering routines. The approval states, timing, investor offers and defaults are examples. A policy that performs well here still needs prospective comparison on terms participants can genuinely obtain.
+
+\src{Consolidated research edition, 14 December 2026. Original thesis by Arturo Rodriguez, version 1.0.2026. The text integrates the studies originally titled \emph{From agreements to capital}, \emph{Financing discovery} and \emph{Pricing the last dollar}.}

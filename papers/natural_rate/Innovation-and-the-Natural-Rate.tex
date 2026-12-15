@@ -1,0 +1,920 @@
+% !TEX program = xelatex
+% Compile twice from paper/. The sibling figures/ directory contains vector artwork.
+\documentclass[11pt,a4paper]{article}
+\usepackage[inner=26mm,outer=26mm,top=25mm,bottom=23mm,headheight=22pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor,graphicx,array,tabularx}
+\usepackage{fontspec,unicode-math}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}[Scale=.91]}{\setsansfont{Latin Modern Sans}[Scale=.94]}
+\setmathfont{Latin Modern Math}[Scale=.968]
+\usepackage{fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{102E43}
+\definecolor{textc}{HTML}{172E3C}
+\definecolor{quiet}{HTML}{476074}
+\definecolor{sea}{HTML}{006B65}
+\definecolor{light}{HTML}{BECED0}
+\definecolor{copper}{HTML}{A44323}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Innovation, Economic Alignment and the Endogenous Natural Rate of Interest},pdfauthor={YieldFabric research draft},pdfsubject={A dynamic general equilibrium with discovery and implementation}}
+\defaultfontfeatures{Ligatures=TeX}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}YIELDFABRIC\enspace\textcolor{light}{/}\enspace\textcolor{quiet}{RESEARCH}}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}Innovation and the natural rate}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working paper\quad\textcolor{light}{/}\quad 14 December 2026}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{light}\leaders\hrule height .45pt\hfill}}
+\renewcommand{\familydefault}{\rmdefault}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.0pt plus .5pt minus .5pt}
+\renewcommand{\baselinestretch}{1.045}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setlist[itemize]{leftmargin=14pt,topsep=1pt,itemsep=1pt}
+\setlist[enumerate]{leftmargin=19pt,topsep=1pt,itemsep=2pt}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\fontsize{18.2}{21.8}\selectfont}{\color{sea}\thesection}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\newcommand{\sect}[1]{\clearpage\section{#1}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{12.4}{14.3}\selectfont\color{sea}#1\par}\nopagebreak\vspace{-2pt}}
+\newcommand{\pr}[2]{\par\vspace{2pt}{\sffamily\bfseries\color{sea}#1.\enspace}{\bfseries\color{ink}#2}\par\nopagebreak}
+\newcommand{\capn}[2]{\par\nopagebreak{\small\color{quiet}\textsf{\bfseries\color{sea}#1.}\enspace #2\par}}
+\newcommand{\fig}[1]{\par\vspace{3pt}\centerline{\includegraphics[width=.975\linewidth]{../figures/#1.pdf}}\nobreak}
+\newcommand{\note}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\given}{\,\vert\,}
+\newcommand{\td}{\mathrm d}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\link}[2]{\href{#1}{#2}}
+\newcommand{\tb}{\par\vspace{1pt}\begingroup\small\sffamily\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{5pt}\centering}
+\newcommand{\te}{\par\endgroup}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\body}{\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\dotg}{\dot{\bar g}}
+\begin{document}\body\color{textc}
+\pdfbookmark[1]{Abstract}{abstract}
+{\sffamily\bfseries\color{ink}\fontsize{25}{29.5}\selectfont Innovation, Economic Alignment and\\the Endogenous Natural Rate of Interest\par}
+\vspace{2pt}
+{\sffamily\fontsize{13.5}{16}\selectfont\color{sea}How the search for new agreements changes the price of time\par}
+\vspace{5pt}
+{\sffamily\color{quiet}\small Research draft for Arturo Rodriguez\quad / \quad YieldFabric\quad / \quad Version 1.0\par}
+\vspace{6pt}
+\sub{Abstract}
+A firm can use scarce capacity to deliver a known product or to find a project that somebody will agree to support. We study what happens to the equilibrium real interest rate when the second use becomes more productive. A household-owned mutual chooses implementation and costly discovery. Discovery changes the probability of opening a new production opportunity. A quantum instrument maps a negotiation sequence into this probability. Competitive claims price consumption risk under the resulting allocation.
+
+We derive an exact threshold for discovery, prove existence and uniqueness of the allocation and show how the short rate and long yields follow from a common pricing operator. With log utility, an interior legacy allocation and binding investment limits in both states, a more effective agreement process reallocates resources away from current implementation. Under a marginal productivity condition the short rate before discovery falls, even as stationary expected log growth rises. A risk bound gives a sufficient condition for the average log short rate to rise. More volatile innovations can reverse this last result.
+
+In the illustrative economy, reversing two negotiation steps lowers the initial one-year rate by 0.47 basis points and raises the limiting annual yield by 2.68 basis points. A classical model with the same signed memory reproduces all prices. The economic result concerns the endogenous formation of opportunities. The operator representation makes separate, testable predictions about negotiation order.
+
+\sub{What the paper establishes}
+\tb
+\begin{tabularx}{\linewidth}{@{}P{.22\linewidth}L@{}}
+\toprule
+\textbf{Theory} & An infinite-horizon real economy, a competitive claims market and a solution for the entire real discount curve.\\
+\textbf{Computation} & Exact shock integration, a second implementation, 1,458 paired parameter comparisons and explicit counterexamples.\\
+\textbf{Empirical status} & All parameter values are illustrative. No transaction data, historical rate estimates or protocol deployment results enter the tests.\\
+\bottomrule
+\end{tabularx}\te
+\vfill
+\note{\textbf{JEL} \quad D52, E43, G12, O31, O41 \qquad \textbf{Keywords} \quad Discovery, investment, asset pricing, negotiation, economic growth.}
+\note{The rate here is the one-period safe real return in a flexible-price economy with specified real constraints. Nominal policy and commercial funding rates require additional institutions.}
+
+\fontsize{12.1}{15.9}\selectfont\body
+\sect{The economic question}\label{sec:intro}
+Consider a toolmaker with engineers available for one more job. The engineers could improve a machine already in use. They could instead work with a prospective buyer to agree on a prototype whose performance can be verified. Even a failed attempt occupies staff. A successful attempt changes what can be built next year.
+
+Suppose the buyer and the toolmaker introduce a better way to agree on specifications. The toolmaker now has a stronger reason to interrupt current production improvements. Next year's output may grow more slowly. Yet the economy may eventually spend more years using the better production process. Which effect determines the interest rate?
+
+The answer depends on the date of the claim and on the state in which it is priced. A household values a safe unit tomorrow highly when it expects consumption to be scarce tomorrow. The same household may require more compensation to defer consumption over many years, when the new production opportunity is more likely to be in use.
+\fig{horizons}
+\capn{Figure 1}{The same change can lower the current rate and raise its long-run average. Each point solves a different permanent negotiation environment. The two markers in each panel are the benchmark and reversed procedures. Both vertical axes show annual effective rates. The scales differ.}
+
+\sub{Why an equilibrium model is needed}
+A loan-pricing rule can take a discount curve as given. A theory of the base rate must explain the consumption and investment choices that support that curve. Here saving finances both delivery and search. What matters for prices is the entire distribution of the consumption made possible by those choices.
+
+We separate three questions. What makes an opportunity accessible? How much is worth sacrificing to obtain it? What return clears the market for a certain future good? Section~\ref{sec:instrument} gives the first question an operator representation. Sections~\ref{sec:bell}--\ref{sec:rates} answer the other two. The main analytical result is in Sections~\ref{sec:gap}--\ref{sec:sign}. The experiments begin in Section~\ref{sec:example}.
+
+\sect{Relation to existing theories}
+\sub{Financing a design before it can be delivered}
+Chiu, Meh and Wright (2017) separate invention from implementation and study search, bargaining, liquidity and trade in ideas. Nanda and Rhodes-Kropf (2017) show why uncertainty about follow-on funding can influence which ventures get started. Malamud and Zucchi (2019) model how financing costs affect innovative activity by different firms. These papers give economic reasons for the set of funded ideas to respond to finance.
+
+Our experiment holds the initial productive stock and the available funding limit fixed. It changes the sequence of discussions that leads to a feasible new task. We ask what this change does to spending on the search itself and to the term structure. A useful conventional competitor has the same opening frequency at the benchmark and a different response to new information about future payoffs.
+
+\sub{Innovation and the price of time}
+Kung and Schmid (2015) already derive asset-pricing implications from endogenous innovation and growth. Fornaro and Wolf (2023) study the implications of persistent supply disturbances for monetary policy. Dogan and Ozturk (2026) connect access to cash-flow borrowing with the response of research spending to monetary tightening. We isolate a real allocation mechanism and leave monetary transmission outside the model.
+
+Reis (2025) distinguishes several uses of the natural rate. We use the flexible-price safe real rate conditional on today's state and the maintained investment constraint. It can differ from the economy's average short rate, the return on productive capital and the limiting real yield. No observation of government yields or target inflation identifies our parameters on its own.
+
+\sub{What the representation contributes}
+The starting point is Rodriguez's \emph{The Alignment Economy and Human Quantum Diversity}, especially Parts I.7--I.8 and II.3--II.5, together with the working chapter \emph{The Price of an Agreement}. Its central premise is that interaction can alter which goals people agree to pursue. Wang et al. (2014) illustrate how to turn an order effect into a restriction across experiments. We derive different restrictions for a particular sequence of negotiations.
+
+Our contribution is a conditional result about timing. We exhibit conditions under which improving the process that creates opportunities lowers a specific short rate while raising growth, derive the effect of risk on that conclusion and construct a comparison that matches all initial prices. The propositions are internal to the model. Their priority relative to all prior work and their empirical relevance remain open.
+
+
+\sect{A real economy with two uses of saving}\label{sec:economy}
+Time is annual, $t=0,1,\ldots$. There is one perishable consumption good. A common stock of productive knowledge $Y_t>0$ delivers $Y_t$ goods this year. Units are chosen so that the two numbers agree. The next production opportunity is public. State $i=0$ means only the established process is available. In state $i=1$ an agreement gives access to a different implementation technology. We call the two states \emph{legacy} and \emph{open}.
+
+\sub{Preferences and feasible choices}
+Households discount with $\beta\in(0,1)$ and have the same period utility
+\begin{equation}
+ u(C)=\begin{cases}\log C,&\gamma=1,\\ C^{1-\gamma}/(1-\gamma),&\gamma>1.\end{cases}
+ \qquad \mathcal U=\E_0\sum_{t=0}^{\infty}\beta^t u(C_t).
+\end{equation}
+A household-owned production mutual allocates output. Each year, $xY$ is spent implementing the currently available process and $dY$ on discovering and verifying a new use. The shares satisfy
+\begin{equation}\label{eq:feasible}
+ x,d\geq 0,\qquad x+d\leq K<1,\qquad d=0\ \text{if }i=1,\qquad
+ C=Ys,\quad s=1-x-d .
+\end{equation}
+We assume $K>0$. Investment absorptive capacity is a real constraint. An engineering team, test facility or pool of committed expertise can absorb only so much expenditure in a year. The single limit makes the two uses compete. It is possible for goods to remain available when the limit binds.
+
+\fig{timing}
+\capn{Figure 2}{Each investment year's sequence. The procedure for negotiations is known when the mutual commits resources. Its outcome is still uncertain. Traders observe the commitment before they price claims.}
+
+\sub{Saving and growth}
+Resources clear at $Y=C+xY+dY$. Consumption beyond the current date requires production or a claim on someone else's production. In state $i$, a shock $Z_i$ changes the productivity of current implementation,
+\begin{equation}\label{eq:tech}
+ Y'=Y\,G_i(x,Z_i),\qquad
+ G_i(x,z)=g_b+zx-\tfrac{k}{2}x^2,\quad k>0 .
+\end{equation}
+The intercept captures autonomous growth or depreciation. The curvature captures congestion. Fiscal transfers and financial repayments do not create additional goods. We assume finite shock support and strictly positive $G_i$ on each feasible interval.
+
+\sect{How a negotiation creates a possibility}\label{sec:instrument}
+The thesis describes a tension between keeping an existing interpretation and pursuing a direction that emerges in conversation. For a new attempt, retain just two orthogonal records, $|I\rangle$ for the incumbent direction and $|N\rangle$ for a novel one. A proposal starts at $\rho_0=|I\rangle\langle I|$. This is a state for the unresolved proposal. Individual responses need not maximise the mutual's welfare objective.
+
+\sub{The generator and the intervention}
+Use Pauli matrices $X,Y_P,Z$ in the ordered basis $(I,N)$, with $Z=\diag(1,-1)$ and $Y_P$ having off-diagonal entries $-{\rm i},{\rm i}$. A conversation of duration $\ell$ that turns the state by angle $\theta$ has Hamiltonian and propagator
+\begin{equation}
+ H_\theta=\frac{\theta}{2\ell}Y_P,\qquad
+ U_\theta=e^{-{\rm i}\ell H_\theta}=
+ \begin{pmatrix}\cos(\theta/2)&-\sin(\theta/2)\\ \sin(\theta/2)&\cos(\theta/2)\end{pmatrix}.
+\end{equation}
+We choose units in which the phase constant is one. The generator has units of inverse conversational time. It has no direct monetary unit. The alignment cost in the original thesis ranks configurations. Choosing this generator adds a law of motion.
+
+A request to classify the idea before agreement can damp the influence of unresolved alternatives without changing their current probabilities. For $0\le h\le1$ write
+\begin{equation}
+ \mathcal D_h(\rho)=\tfrac{1+h}{2}\rho+\tfrac{1-h}{2}Z\rho Z,\qquad
+ D_0=\sqrt{(1+h)/2}\,I,\quad D_1=\sqrt{(1-h)/2}\,Z .
+\end{equation}
+The off-diagonal entry is multiplied by $h$. This channel is also the solution over time $\ell$ of $\dot\rho=\nu(Z\rho Z-\rho)/2$ with $h=e^{-\nu\ell}$. It represents an unrecorded interruption. A binding rejection or a change to available money would require its own economic state.
+
+\sub{A recorded decision}
+Let $A$ be a discussion $U_a$, $B$ the classification, and $U_b$ a final discussion of terms. For $AB$, in chronological order, the outcome operators are
+\begin{equation}
+ L_{jk}=P_j U_b D_k U_a,\qquad P_j=|j\rangle\langle j|,\qquad
+ \mathcal I_j(\rho)=\sum_{k=0}^1L_{jk}\rho L_{jk}^{\dagger}.
+\end{equation}
+Summing $L_{jk}^{\dagger}L_{jk}$ over $j,k$ gives the identity by completeness of the projectors, the channel and each unitary. The probability is $\Tr\mathcal I_j(\rho)$. Its positive-probability posterior is $\mathcal I_j(\rho)/\Tr\mathcal I_j(\rho)$. The final record settles one question. It does not settle performance risk.
+
+\sect{From a proposal to the transition law}\label{sec:law}
+After $U_a$ the real coordinates $(\Tr X\rho,\Tr Z\rho)$ equal $(\sin a,\cos a)$. The classification attenuates only the first coordinate. Applying $U_b$ gives the probability of the novel outcome. Reversing $A$ and $B$ places classification at the start, where it leaves $\rho_0$ unchanged. Hence
+\begin{align}
+ q_{AB}(b)&=\tfrac12[1-\cos a\cos b+h\sin a\sin b],\label{eq:q}\\
+ q_{BA}(b)&=\tfrac12[1-\cos(a+b)],\\
+ q_{BA}-q_{AB}&=\tfrac12(1-h)\sin a\sin b .\label{eq:order}
+\end{align}
+The two rotations commute. The order effect is created by moving the intervening channel. Identical final probabilities can occur even for noncommuting operations. At $b=0$ the difference vanishes. Changing the sign of $b$ reverses the effect.
+
+\sub{Paying for a chance to verify the idea}
+A willing group still needs a verifiable design. An aggregate verification attempt succeeds with probability $f(d)=1-\exp(-\alpha d)$, $\alpha>0$. We interpret this as one effective opportunity with a saturating verification technology. Verification is conditionally independent of direction. Splitting the novel operators into $\sqrt{f(d)}L_{Nk}$ and $\sqrt{1-f(d)}L_{Nk}$ preserves total probability. Only verified novelty gives access. Thus
+\begin{equation}\label{eq:P}
+ p(d)=q f(d),\qquad
+ P(d)=\begin{pmatrix}1-p(d)&p(d)\\1-\varphi&\varphi\end{pmatrix},
+ \qquad 0<\varphi<1 .
+\end{equation}
+An open opportunity persists with probability $\varphi$. There is one active slot. A successful design changes next year's process. When it expires the legacy process returns, and the accumulated knowledge $Y'$ remains. In the main model growth and next access are independent conditional on the state and controls. The second row has no search decision.
+
+\sub{What has been endogenised}
+The arrival of usable access, its frequency and the resources committed before success are endogenous. The two technology families, the angle parameters, survival and the procedure are primitives. The model does not invent arbitrary new technologies or predict what humans will ultimately want. Nor can independent conversations among a continuum of tiny firms generate this aggregate lottery. The model requires a common design, standard or buyer network whose adoption matters at aggregate scale.
+
+The distinction between a direction and its verification is measurable. For a Poisson number of separately filtered ideas, success would be $1-e^{-\alpha qd}$. These two specifications imply different responses to spending. We give a discriminating test in Section~\ref{sec:test}.
+
+\sect{The dynamic programme}\label{sec:bell}
+Let $V_i(Y)$ denote jointly attainable discounted utility before allocating output. The period budget and controlled transition imply
+\begin{equation}\label{eq:bellfull}
+ V_i(Y)=\max_{(x,d)\in\mathcal A_i}
+ \left\{u(Ys)+\beta\sum_{j=0}^1P_{ij}(d)\E_i[V_j(YG_i)]\right\},
+\end{equation}
+where $\mathcal A_i$ is the feasible set in \eqref{eq:feasible}. Here $\E_i$ averages over the current productivity draw. We use $\E_{i,*}$ for the full joint expectation over $(Z_i,j)$ under the chosen policy. The choice of $d$ moves probability mass between continuation values. Omitting its derivative would remove the incentive to generate a goal.
+
+\sub{Log preferences}
+Substitute $V_i(Y)=L\log Y+v_i$ into \eqref{eq:bellfull}. The coefficient on $\log Y$ on the right is $1+\beta L$, giving $L=1/(1-\beta)$. Put $B=\beta/(1-\beta)$, $g_i(x)=\E_i\log G_i(x,Z_i)$ and $\bar v_i(d)=\sum_jP_{ij}(d)v_j$. The reduced system becomes
+\begin{equation}\label{eq:log}
+ v_i=\max_{\mathcal A_i}\{\underbrace{\log s+B g_i(x)}_{F_i(x,d)}+\beta\bar v_i(d)\}.
+\end{equation}
+A permanent improvement in the stock earns the weight $B$ because it increases the scale of future consumption in every subsequent year. The value of changing regimes is a separate term. A template that pays for the discovery and then adds its full value a second time to current output would double count it.
+
+\sub{Greater relative risk aversion}
+Let $t_\gamma=1-\gamma<0$ and write $V_i(Y)=Y^{t_\gamma}v_i$. Dividing by the positive scale factor yields
+\begin{equation}\label{eq:crra}
+ v_i=\max_{\mathcal A_i}
+ \left\{\frac{s^{t_\gamma}}{t_\gamma}
+        +\beta\,\E_i[G_i^{t_\gamma}]\,\bar v_i(d)\right\}.
+\end{equation}
+The entries of $v$ are negative in this utility normalisation. Reversing the sign of the objective without reversing the maximisation would select the wrong policy. For any fixed feedback rule set $H_{ij}=\E_i[G_i^{t_\gamma}]P_{ij}$. In the log case set $H=P$. In both cases the value of that rule is
+\begin{equation}\label{eq:evaluation}
+ v=(I-\beta H)^{-1}F,\qquad
+ F_i=\begin{cases}\log s_i+B g_i(x_i),&\gamma=1,\\s_i^{t_\gamma}/t_\gamma,&\gamma>1.\end{cases}
+\end{equation}
+This reduces an infinite-horizon problem with a continuous stock to two state values and three continuous policy choices. Neither time nor the stock has been discretised.
+
+
+\sect{Existence, uniqueness and verification}\label{sec:exist}
+\pr{Proposition 1}{For the stated technology there is a unique normalised value and a unique optimal action in each state if}
+\begin{equation}\label{eq:contraction}
+ \chi=\beta\max_{i,\,0\leq x\leq K}\E_i[G_i^{1-\gamma}]<1 .
+\end{equation}
+At $\gamma=1$ this is simply $\beta<1$. The fixed point selects a stationary rule for the shares. The level of knowledge may grow without bound.
+
+\sub{Proof}
+The feasible sets are compact. Consumption shares are at least $1-K>0$. Gross growth stays positive and bounded. Each maximum is attained. For continuation vectors $v,w$, compare the difference of the maxima at a common candidate action. The continuation weights are nonnegative and sum to at most $\chi$. Repeating with $v,w$ interchanged gives
+\[
+ \lVert Tv-Tw\rVert_\infty\leq\chi\lVert v-w\rVert_\infty .
+\]
+Contraction proves uniqueness of the fixed point. The same moment bound makes the expected discounted terminal value vanish for any admissible policy when $\gamma>1$. In logs, bounded $\log G_i$ limits the absolute log scale to at most linear growth in time. Substitution of the policy into the Bellman equation therefore verifies optimality over feasible history-dependent rules.
+
+Write $\Delta=v_1-v_0$. If $\Delta\leq0$, discovery weakly worsens continuation and strictly reduces current consumption. Thus $d=0$ uniquely. It remains to optimise implementation. With log utility, the strictly concave $g_i$ and $\log s$ imply strict concavity in the free controls. When $\Delta>0$, the additional term $\beta q f(d)\Delta$ is concave.
+
+For $\gamma>1$, $v_i<0$. At $\Delta>0$, the negative of the state-zero continuation term is
+\[
+ \beta\,\E_0[G_0^{1-\gamma}]
+ \left[-(1-q)v_0-qv_1+q\Delta e^{-\alpha d}\right].
+\]
+The first factor after $\beta$ is strictly log-convex in $x$ because positive concave $G_0$ is strictly log-concave and summation preserves log-convexity. The bracket is a positive constant plus a nonnegative exponential. Their product is log-convex, hence convex. Its negative is strictly concave along changes in $x$. For fixed $x$, period utility is strictly concave in $d$. The same one-variable argument covers state one and the no-search case. This proves uniqueness, including corners. \hfill$\square$
+
+\sub{Limits of the result}
+The argument relies on the saturating verification law, the conditional independence assumption and a single switchable opportunity. If survival depends on search, or if later contracts make earlier choices indivisible, the factorisation can fail. A contraction can survive even when policy uniqueness is lost.
+
+\sect{The economic Hamiltonian}\label{sec:ham}
+The conversation changes $q$. A second optimisation determines how much to commit at that probability. Write $J_i(x,d;v)$ for the objective inside \eqref{eq:log} or \eqref{eq:crra}. The constrained one-step Hamiltonian is
+\begin{equation}
+ \mathcal H_i=J_i+\lambda_i(K-x-d)+\xi_i x+\zeta_i d.
+\end{equation}
+Here $\lambda_i,\xi_i,\zeta_i\ge0$ multiply the three inequalities. Omit $d$ and $\zeta_i$ in the open state. This economic Hamiltonian includes continuation values. The Hermitian generator in Section~\ref{sec:instrument} determines transitions inside it.
+
+Let $m_i=s_i^{-\gamma}$, $L_i=\E_i G_i^{1-\gamma}$, $D_i^x=\E_i[(Z_i-kx_i)G_i^{-\gamma}]$, and
+\[
+ W_i=\begin{cases}(1-\beta)^{-1},&\gamma=1,\\
+ (1-\gamma)\bar v_i,&\gamma>1.\end{cases}
+\]
+Both definitions of $W_i$ are positive. Differentiating the two Bellman objectives gives the marginal conditions
+\begin{align}
+ \beta W_i D_i^x &\le m_i+\lambda_i ,
+ &&\text{with equality if }x_i>0,\label{eq:x}\\
+ \beta L_0\,q\alpha e^{-\alpha d_0}\Delta &\le m_0+\lambda_0 ,
+ &&\text{with equality if }d_0>0,\label{eq:d}\\
+ \lambda_i(K-x_i-d_i)&=0. &&
+\end{align}
+For instance $\partial_d\bar v_0=p'(d)(v_1-v_0)$. This derivative of the distribution of future opportunities is the entire marginal benefit of discovery. When both activities are used, a marginal unit must produce equal value in the two uses.
+
+\sub{Two meanings of the cost of funds}
+In state $i$ the current-good value of one extra unit of this year's capacity is
+\begin{equation}\label{eq:psi}
+ \psi_i=\lambda_i/m_i .
+\end{equation}
+A one-unit increase in the physical quota equals $1/Y$ additional units of $K$. The change in utility divided by current marginal utility is then $\lambda_i s_i^\gamma$ goods, under either normalisation. Relaxing the quota forever also changes future values. Its present value is generally different.
+
+A marginal unit of resources used by an active project must cover both one good sacrificed and $\psi_i$ goods of displaced activity. This is a local shadow price. A yield requires a payoff, maturity and risk allocation. Treating $\psi_i$ itself as an annual spread would conflate all three.
+
+
+\sect{Competitive claims and market clearing}\label{sec:ge}
+\pr{Proposition 2}{The production plan of Proposition~1 and proportional consumption can be supported by competitive state claims under binding cooperative production. The real short rate is uniquely pinned down on reached states.}
+
+\sub{Ownership and timing}
+Take households $h=1,\ldots,H$ with fixed positive ownership weights $\omega_h$ summing to one. The production mutual commits to its policy before financial trading. Its members consume $C_h=\omega_h C$. For log utility each member's objective differs from the aggregate objective by a constant. For $\gamma>1$ the multiple is $\omega_h^{1-\gamma}>0$. Thus members unanimously support the plan under proportional distribution. Individual financial trades leave the aggregate lottery unchanged.
+
+At a history in state $i$, the probability of a supported branch $(z,j)$ is $\mu_i(z)P_{ij}$, where $\mu_i$ is the conditional productivity law. The marginal value of a future consumption unit and its Arrow price are
+\begin{align}
+ M_{izj}&=\beta\frac{u'(\omega_hY G_i s_j)}{u'(\omega_h Y s_i)}
+ =\beta\left(G_i\frac{s_j}{s_i}\right)^{-\gamma},\label{eq:M}\\
+ \pi_{izj}&=\mu_i(z)P_{ij}\,M_{izj}.
+\end{align}
+A claim paying $Z_{zj}$ goods has price $\mathcal P_i[Z]=\sum_{z,j}\pi_{izj}Z_{zj}$. Only positive-probability branches need to trade. These are real purchasing-power prices.
+
+\sub{Household optimality and clearing}
+Construct date-zero history prices by multiplying one-step Arrow prices. For any affordable, solvent consumption deviation, concavity bounds the utility gain by the sum of marginal-utility-weighted consumption changes. Dividing by current marginal utility turns that sum into the change in the date-zero cost of consumption. The household's lifetime budget makes that change nonpositive. The finite present value underlying this argument is verified in Section~\ref{sec:rates}. This proves optimality.
+
+The holdings of each contingent security sum to zero. A feasible allocation has zero individual net trades because dividends already provide the preferred consumption shares. Goods clear by \eqref{eq:feasible}. The optimality conditions price a marginal sure transfer even when its net supply is zero. \hfill$\square$
+
+\sub{Institutional scope}
+The allocation is constrained efficient for this mutual. A price-taking innovator who captures only part of a discovery may spend less. Equations \eqref{eq:x}--\eqref{eq:d} do not follow from private profit maximisation when the inventor cannot charge the parties benefiting from a common standard. We have specified who internalises that benefit. We have assumed away hidden effort and incomplete insurance.
+
+\sect{The equilibrium real rate}\label{sec:rates}
+A sure unit next year costs $D_i=\mathcal P_i[1]$. The annual gross safe return is $R_i=1/D_i$ and the model's conditional natural rate is $r_i^n=R_i-1$. Substituting \eqref{eq:M} and using conditional independence gives
+\begin{equation}\label{eq:rate}
+ \boxed{\displaystyle
+ 1+r_i^n=\left[\beta\,\E_i G_i^{-\gamma}
+   \sum_{j=0}^1 P_{ij}(d_i)\left(\frac{s_i}{s_j}\right)^\gamma\right]^{-1}.}
+\end{equation}
+Every share and transition here is evaluated at the optimum. The input $q$ is a trace over the proposal state, as in Section~\ref{sec:instrument}. More explicitly, let $E_N=\sum_k L_{Nk}^{\dagger}L_{Nk}$, and let $a_0=\beta\E_0 G_0^{-\gamma}$. Then the legacy discount price can also be written
+\[
+ D_0=\Tr\!\left\{\rho_0\,a_0\left[I+f(d_0)
+ \big((s_0/s_1)^\gamma-1\big) E_N\right]\right\}.
+\]
+For a fixed policy this is linear in the proposal state. After reoptimisation the policy itself can change with that state.
+
+\sub{How productive opportunities enter valuation}
+Let $S_i=V_{i,Y}/u'(C)$ be the value of a marginal unit of the productive stock in current goods. Homogeneity implies
+\begin{equation}
+ S_i=\begin{cases}s_i/(1-\beta),&\gamma=1,\\
+ (1-\gamma)v_i s_i^\gamma,&\gamma>1,\end{cases}\qquad
+ S_i=s_i+\E_{i,*}[M G_i S_j].\label{eq:franchise}
+\end{equation}
+Insert the fixed-policy Bellman identity to verify the recursion. Its continuation matrix is similar to $\beta H$ in \eqref{eq:evaluation} via a diagonal rescaling by $s_i^\gamma$. Equation~\eqref{eq:contraction} makes the discounted tail vanish. Thus $YS_i$ equals the present value of aggregate payouts including today's dividend, and household wealth is finite.
+
+A unit deployed in implementation produces the marginal next-date value $A^x_{izj}=(z-kx_i)S_j$. At $x_i>0$ the first condition \eqref{eq:x} becomes $\E_{i,*}[M A^x]=1+\psi_i$. Expanding the covariance gives a second form for the same rate,
+\begin{equation}\label{eq:rateprod}
+ \boxed{\displaystyle R_i=\E_{i,*} A^x+
+        \frac{\cov_{i,*}(M,A^x)-\psi_i}{D_i}.}
+\end{equation}
+For $x_i=0$ the right side weakly underestimates $R_i$. For an active discovery dollar, the marginal benefit instead equals $\beta s_0^\gamma L_0 p'(d_0)\Delta=1+\psi_0$. Its effect is a change in the law of next access.
+
+\sub{Reading the two equations}
+The first equation says what price supports saving. The second says why an extra productive dollar can look attractive at that price yet remain undeployed. A valuable scarce input and a low safe yield can coexist. Aggregate policy has already incorporated scarcity. Adding it again to the price of every safe payment would count it twice.
+
+
+\sect{A contract that supports the allocation}\label{sec:delegation}
+Can two teams decentralise the allocation of resources \emph{inside} the mutual? Suppose implementation spending and a verified opening are observable. Give the mutual the right to issue $K$ investment permits per unit of stock. An unused permit has a zero price. Consider specialised teams paid by performance under a committed scoring rule. The teams maximise expected compensation in present goods net of input costs. They value a success credit in present goods under physical probabilities and take the permit price as given.
+
+\pr{Proposition 3}{Fix the continuation values and state prices at the cooperative optimum, denoted by a star. Define the implementation score per unit of stock and the discovery prize per verified success by}
+\begin{equation}
+ T_i(x)=\sum_{z,j}\pi_{izj}^*[G_i(x,z)-g_b]S_j^*,
+ \qquad \mathcal B_0=\beta(s_0^*)^\gamma L_0^*\Delta^* .
+\end{equation}
+\textbf{The input price $1+\psi_i^*$ and these scores support the optimal split and clear the permit market.}
+
+Indeed, implementation maximises $T_i(x)-(1+\psi_i^*)x$ and discovery in state zero maximises $\mathcal B_0 p(d)-(1+\psi_0^*)d$. Their marginal revenues at the candidate rule are $\E_{i,*}[M A^x]$ and $\mathcal B_0 p'(d)$. By \eqref{eq:x}--\eqref{eq:d}, these equal the common price for active uses and do not exceed it for inactive uses. The implementation objective is strictly concave. A positive discovery prize gives a concave objective and a nonpositive prize induces zero effort. Complementary slackness clears the market with free disposal. \hfill$\square$
+
+The scores are accounting transfers within the mutual. Profits, permit rents and balancing charges accrue to the same owners. Fixed transfers can redistribute rents without changing marginal incentives. This implements a common optimum through posted incentives. It requires a principal that knows the continuation values and can commit to the awards. It does not show how independent firms would discover the correct awards or finance them out of unpledgeable social benefits.
+
+\sub{What if the inventor captures only a fraction?}
+At $q=0$ discovery effort is zero. At $q>0$ let the team keep fraction $0<\eta\le1$ of a positive prize. At fixed permit prices its desired effort is
+\begin{equation}
+ d(\eta)=\min\left\{K,\ \max\left[0,\ \alpha^{-1}
+ \log\left(\frac{\eta\mathcal B_0 q\alpha}{1+\psi_0^*}\right)\right]\right\}.
+\end{equation}
+With the benchmark inputs $\mathcal B_0=0.32309$ per unit of stock. At half capture, desired effort falls from 5.318 to 2.843 per 100. The capture cutoff is approximately 22.56\%. This is a partial response at the posted price. A new equilibrium would also reprice permits and change future opportunities.
+
+
+\sect{When discovery receives its first dollar}\label{sec:gap}
+\pr{Proposition 4}{Let superscript $o$ denote the solution at $q=0$. If $\Delta^o\le0$ the optimal $d_0$ is zero for every $q$. Otherwise discovery is active exactly when}
+\begin{equation}\label{eq:threshold}
+ q>q^\dagger=
+ \frac{1+\psi_0^o}
+ {\beta (s_0^o)^\gamma L_0^o\,\alpha\,\Delta^o}.
+\end{equation}
+With no discovery the continuation problem and optimal implementation are independent of $q$. Insert the no-discovery values into the marginal inequality \eqref{eq:d}. If it holds, the no-discovery policy still maximises the Bellman objective by Proposition~1 and the feasible marginal conditions. Its value is a fixed point. If it fails, no no-discovery policy can be optimal, since any such optimum would have precisely the old values and controls. At equality strict concavity selects zero. \hfill$\square$
+
+The threshold can exceed one. An excellent conversation cannot make an uneconomic project attractive without a change in payoffs, verification cost or capacity. Conversely, an economy can switch from no search to active discovery without any change in its technology coefficients.
+
+\sub{A scalar solution under log utility}
+Now set $\gamma=1$. Let $U_i^o=\max_{0\le x\le K}F_i(x,0)$ denote the best flow objective with no discovery. We use this superscripted quantity only in the log reduction. Assume $U_1^o>U_0^o$. Put $S=1-\beta\varphi$. The open-state optimum is independent of $q$ because its continuation term is additive and independent of $x_1$.
+
+Subtracting the two Bellman equations gives
+\begin{align}
+ U_1^o-S\Delta&=\max_{\mathcal A_0}\{F_0(x,d)+\beta q f(d)\Delta\},\label{eq:gap}\\
+ \Delta&=\min_{\mathcal A_0}\frac{U_1^o-F_0(x,d)}{S+\beta q f(d)},\qquad
+ v_0=\frac{U_1^o-S\Delta}{1-\beta}.\label{eq:ratio}
+\end{align}
+For every feasible pair the first line implies that $\Delta$ is no larger than its ratio, and the maximiser attains equality. The left side of \eqref{eq:gap} minus its right side decreases strictly from $U_1^o-U_0^o$ to a nonpositive value at $\Delta=(U_1^o-U_0^o)/S$. Thus bisection provides a scalar route to the solution.
+
+At the benchmark, $q$ must exceed $q^\dagger=0.05148$ to activate discovery. The actual $q$ is $0.63319$. At finite spending and $q>0$, the achieved probability of a verified opening is smaller than $q$.
+
+\sect{What a better negotiation displaces}\label{sec:dot}
+Use a dot for a derivative with respect to $\log q$, holding technology, capacity and the costs of the procedures fixed. We work on a smooth policy region, with $q>0$ and $x_0,d_0>0$. Write $d=d_0$ and $p=q f(d)$.
+
+\pr{Proposition 5}{Under the log assumptions of Section~\ref{sec:gap}, an increase in $q$ raises the value of starting in the legacy state. It lowers the premium on already being open, raises discovery spending and displaces current implementation.}
+
+By the envelope theorem applied to \eqref{eq:ratio},
+\begin{equation}
+ \dot\Delta=-\frac{\beta p\Delta}{S+\beta p},\quad
+ \frac{\td\log(q\Delta)}{\td\log q}=\frac{S}{S+\beta p}>0,\quad
+ \dot v_0=-\frac{S\dot\Delta}{1-\beta}>0 .
+\end{equation}
+So the value of access relative to waiting falls. The effective return to search still rises. To see the spending response, write $F(d)=\max_{0\le x\le K-d}F_0(x,d)$ and $\mu(d)=-F'(d)>0$. The concavity of $F$ follows by mixing any two feasible pairs. Hence $\mu'\ge0$ where it exists. The discovery condition is $\mu=\beta q\Delta f'(d)$. Log differentiation yields
+\begin{equation}\label{eq:dot}
+ \dot d=\frac{S}{S+\beta p}\frac{1}{\alpha+\mu'/\mu}>0,
+ \qquad \dot p=p+q f'(d)\dot d>0 .
+\end{equation}
+If the quota binds, $x_0=K-d$ and $\mu=B g'_0(x_0)$. If it is slack, $B g_0'(x_0)=1/s_0$. Differentiate along the conditional optimum to obtain
+\begin{equation}
+ \frac{\td x_0}{\td d}=
+ \begin{cases}-1,&x_0+d=K,\\
+ -1/(1-Bg_0''s_0^2),&x_0+d<K.
+ \end{cases}
+\end{equation}
+Both expressions are negative. With slack capacity some additional search also comes from consumption. This proves the result. \hfill$\square$
+
+\sub{A second intervention with the same logic}
+A rise in the payoff to future open-state production can increase $U_1^o$ at fixed $q$. Equation~\eqref{eq:gap} implies $\partial\Delta/\partial U_1^o=1/(S+\beta p)$. Hence $\partial d/\partial U_1^o=1/[(S+\beta p)\Delta(\alpha+\mu'/\mu)]>0$. This gives a test that does not require observing intent. Announce a future productivity change and measure the diversion of resources today.
+
+\sect{A reversal between horizons}\label{sec:sign}
+\pr{Proposition 6}{Suppose log utility, $U_1^o>U_0^o$, positive legacy implementation and search, and strictly binding quotas in both states on a neighbourhood. Improving the negotiation probability reduces legacy growth and increases stationary mean log growth. If $\E_0[G'_0/G_0^2]>0$, the legacy one-year real rate falls. The open-state rate is unchanged.}
+
+Put $D_P=1-\varphi+p$ here and in the next section, and let $\omega=(1-\varphi,p)/D_P$ be the invariant probability vector. Both consumption shares equal $1-K$. Thus the state-specific log growth of consumption equals that of output. More generally their stationary means agree because the change in log consumption share telescopes. The log value gap and the active search condition give
+\begin{align}
+ B(g_1-g_0)&=(1-\beta+\beta D_P)\Delta,\label{eq:gdiff}\\
+ B\dot g_0&=-B g'_0\dot d=-\beta\Delta q f'(d)\dot d<0,\qquad
+ \dot\omega_1=\omega_0\dot p/D_P .
+\end{align}
+Here $g_i=g_i(x_i)$. Since $x_1=K$ is fixed, $\dot g_1=0$. Differentiate $\bar g=\omega_0 g_0+\omega_1 g_1$ and insert the two identities,
+\begin{align}
+ B\dot{\bar g}&=\omega_0\Delta
+ \left[-\beta(\dot p-p)+\frac{\dot p}{D_P}(1-\beta+\beta D_P)\right],\\
+ \dot{\bar g}&=
+ \frac{\omega_0\Delta}{B}\left[\beta p+(1-\beta)\frac{\dot p}{D_P}\right]>0 .\label{eq:result}
+\end{align}
+Opening more often more than compensates for slower improvements to the incumbent process. With identical consumption shares the transition weights sum out of \eqref{eq:rate}. Hence $R_i=(\beta\E_i[1/G_i])^{-1}$ and
+\begin{equation}\label{eq:shortder}
+ \dot r_0^n=-\frac{\dot d\,\E_0[G'_0/G_0^2]}{\beta(\E_0[1/G_0])^2}<0,\qquad
+ \dot r_1^n=0 .
+\end{equation}
+This proves the signs without a small-shock approximation. \hfill$\square$
+
+\sub{Separating the channels numerically}
+At the benchmark, raising $q$ by 1\% in relative terms diverts approximately 0.00819 goods per 100 from implementation to discovery. Equations~\eqref{eq:dot}--\eqref{eq:shortder} give local changes of $-0.0312$ bp in the initial rate and $+0.1699$ bp in stationary log growth. The finite change of procedure below is larger and is evaluated by resolving both economies.
+
+\sub{Why the restrictions matter}
+The immediate rate effect is entirely indirect here. Changing $p$ while freezing $x$ and $d$ cannot move the one-year rate when the consumption shares agree. It is the reallocation of investment that lowers the return before discovery. When $x_0=0$ there is no more implementation to displace. With unequal shares, transition risk directly affects tomorrow's consumption and the sign may reverse.
+
+
+\sect{Risk and the average short rate}\label{sec:risk}
+Write $y_i=\log R_i$ and $\bar y=\sum_i\omega_i y_i$. This is the mean continuously compounded one-year yield. The expected annual effective rate is $\bar r=\sum_i\omega_i(R_i-1)$. The distinction matters when state rates are far apart.
+
+For future log consumption growth $u=\log(C'/C)$, the pricing identity implies, without assuming normality,
+\begin{equation}
+ y_i=-\log\beta+\gamma\,\E_{i,*}u-
+ \log\E_{i,*}\exp[-\gamma(u-\E_{i,*}u)] .
+\end{equation}
+Jensen's inequality makes the last logarithm nonnegative. For log utility with equal consumption shares define $w_i=g_i+\log\E_i[1/G_i]$. Then $y_i=-\log\beta+g_i-w_i$. In the two equiprobable outcomes used below, $Z_i=\bar z_i\pm\sigma_i$, so
+\begin{equation}
+ w_i=-\tfrac12\log\!\left(1-\frac{\sigma_i^2x_i^2}{\bar G_i^2}\right),\qquad
+ \bar G_i=g_b+\bar z_i x_i-kx_i^2/2 .
+\end{equation}
+The wedge increases weakly with $x_i$ because $\bar G_i-x_i\bar G'_i=g_b+kx_i^2/2>0$. Thus $\dot w_0\leq0$ and $\dot w_1=0$ in Proposition~6.
+
+\pr{Corollary}{With these two-point shocks, a sufficient condition for the stationary mean log rate to rise is}
+\begin{equation}\label{eq:riskbound}
+ w_1-w_0\ \leq\ (1-\beta)\Delta/B .
+\end{equation}
+Indeed,
+\[
+ \dot{\bar y}=\dot{\bar g}-\omega_0\dot w_0
+                   -\frac{\omega_0\dot p}{D_P}(w_1-w_0).
+\]
+Inserting \eqref{eq:result} and \eqref{eq:riskbound} leaves at least $\omega_0\beta p\Delta/B>0$. If $y_1>y_0$ the arithmetic mean also rises. To see this, divide $\dot{\bar r}$ by $R_0$ and use $e^{y_1-y_0}-1\ge y_1-y_0$. The resulting lower bound is $\dot{\bar y}$. \hfill$\square$
+
+In the benchmark $w_1-w_0=0.0000577$ and the bound is $0.0002360$. The extra variability of the open process is small enough for the frequency effect to dominate. If the bound fails, a rise in average growth can accompany a decline in both the average short rate and the long yield. Section~\ref{sec:robust} constructs such a case.
+
+\sect{Pricing every maturity}\label{sec:curve}
+Let $a_i=\beta\E_i[G_i^{-\gamma}]$, $b_i=s_i^{-\gamma}$ and $B_s=\diag(b)$. For future payoffs that depend only on which opportunity is open, integrate the two productivity draws out of the Arrow prices. The real pricing matrix and $n$-year zero-coupon prices satisfy
+\begin{equation}\label{eq:Q}
+ Q_{ij}=a_i P_{ij}\frac{b_j}{b_i},\quad
+ Q=B_s^{-1}A B_s,\quad A=\diag(a)P,\quad
+ D^{(n)}=Q^n\one .
+\end{equation}
+Annual effective yields are $[D_i^{(n)}]^{-1/n}-1$. With positive $P$, Perron--Frobenius gives a common limiting continuously compounded yield
+\begin{equation}
+ y_\infty=-\log\lambda_{\max}(A),\qquad
+ \lambda_{\max}(A)=\tfrac12\left[\Tr A+\sqrt{(A_{00}-A_{11})^2+4 A_{01}A_{10}}\right].
+\end{equation}
+The ratios of consumption shares cancel along a path except at its endpoints. They affect finite yields directly. They affect the limiting yield through the endogenous growth laws and transition probabilities. When search shuts down, a legacy economy never opens. Its limiting yield is then $-\log a_0$, computed on its reachable class.
+
+\sub{Why averaging rates can give a different answer}
+For any positive vector $z$ define $T_i(z)_j=P_{ij}z_j/(Pz)_i$ and
+\begin{equation}
+ J(z)=\sum_i\omega_i\sum_jP_{ij}\log\frac{P_{ij}}{T_i(z)_j}
+     =\sum_i\omega_i[\log(Pz)_i-\log z_i]\ge0 .
+\end{equation}
+The second equality follows from stationarity and the inequality is relative entropy. If $v^P$ is the positive right eigenvector of $A$, take logs in $A v^P=\lambda_{\max} v^P$. Use \eqref{eq:Q} for the short price and average both expressions. This yields
+\begin{equation}\label{eq:termgap}
+ \bar y=-\omega\cdot\log a-J(b),\quad
+ y_\infty=-\omega\cdot\log a-J(v^P),\quad
+ \bar y-y_\infty=J(v^P)-J(b).
+\end{equation}
+Equal consumption shares imply $J(b)=0$ and $y_\infty\le\bar y$. Equal $a_i$ instead imply that $v^P$ is constant, reversing the weak inequality. This finite-state illustration follows the long-horizon operator perspective of Hansen and Scheinkman (2009). A stationary average alone cannot determine today's yield curve.
+
+\sect{A solved annual economy}\label{sec:example}
+Set initial production equal to 100 for interpretation. The solution scales proportionately at all positive starting levels. One year is a model period. These inputs were chosen to expose changes in which constraint binds. They have not been estimated from time series or deal records.
+
+\tb
+\begin{tabularx}{\linewidth}{@{}P{.28\linewidth}P{.25\linewidth}L@{}}
+\toprule
+\textbf{Primitive} & \textbf{Benchmark} & \textbf{Role} \\
+\midrule
+$\beta,\ \gamma$ & $0.975,\ 1$ & Patience and log utility\\
+$g_b,\ k,\ K$ & $1.008,\ 0.70,\ 0.10$ & Autonomous factor, curvature and investment limit\\
+$Z_0$ & $0.045,\ 0.095$ & Two equally likely legacy loadings\\
+$Z_1$ & $0.025,\ 0.245$ & Two equally likely open loadings\\
+$\varphi,\ \alpha$ & $0.72,\ 28$ & Survival and verification efficiency\\
+$a,\ b$ & $1.32,\ 0.75$ radians & Initial and final discussions\\
+$h$ & $0.8\times0.848021377$ & Effective retention after classification\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 1}{The loading $Z_i$ acts on the investment share. A loading of 0.245 on $x=0.10$ adds 0.0245 to gross growth before costs. It is neither an investment yield nor a forecast of GDP growth.}
+
+The retention factor reuses the illustrative channel quality from \emph{The Price of an Agreement}, Appendix A. Here the second angle is fixed at 0.75 to make the two procedures distinct. We do not combine these annual primitives with the earlier 45-day cash flows or the earlier one-year exercise.
+
+\sub{From 100 goods to a real discount price}
+For $AB$, equation~\eqref{eq:q} gives $q=0.6331905$. The optimal legacy choice consumes 90 goods, implements with 4.6817 and searches with 5.3183. With probability $0.49036$ a new design becomes available next year. The stock grows to 100.9340 or 101.1680. If already open, all 10 invested units go to implementation and the next stock is 100.70 or 102.90.
+\[
+ P=\begin{pmatrix}.509640&.490360\\.280000&.720000\end{pmatrix},\qquad
+ Q=\begin{pmatrix}.491731&.473129\\.268204&.689668\end{pmatrix}.
+\]
+The first row of $Q$ sums to 0.964861. Its reciprocal gives 1.036419. One unit of present consumption thus exchanges for 1.036419 certain goods in a year. In the open state the corresponding payment is 1.043981. Both rates clear the same real economy in different states.
+
+\sect{Changing only the order of discussion}\label{sec:experiment}
+Start in the legacy state. Compare two economies whose procedures are known at the start and remain in force. In $AB$ the group discusses a proposed use and then classifies it. In $BA$ it classifies its initial position and then discusses the use. Final terms are identical. For the positive final angle, $q$ rises from $0.63319$ to $0.73936$.
+
+\tb
+\begin{tabularx}{\linewidth}{@{}Lrrr@{}}
+\toprule
+\textbf{Outcome} & \textbf{AB} & \textbf{BA} & \textbf{Change}\\
+\midrule
+Discovery, goods per 100 & 5.3183 & 5.4394 & $+0.1212$\\
+Implementation, goods per 100 & 4.6817 & 4.5606 & $-0.1212$\\
+Opening probability & 49.0360\% & 57.8147\% & $+8.78$ pp\\
+Long-run share of open years & 63.6534\% & 67.3716\% & $+3.72$ pp\\
+Legacy one-year rate & 3.6419\% & 3.6372\% & $-0.47$ bp\\
+Open one-year rate & 4.3981\% & 4.3981\% & $0.00$ bp\\
+Stationary mean short rate & 4.1232\% & 4.1498\% & $+2.66$ bp\\
+Limiting real yield & 4.1216\% & 4.1484\% & $+2.68$ bp\\
+Stationary mean log growth & 1.5118\% & 1.5376\% & $+2.58$ bp\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 2}{Rates are annual effective figures. Growth is in log units. Changes use unrounded values. A percentage point (pp) contains 100 basis points (bp).}
+\fig{transition}
+\capn{Figure 3}{Differences $BA-AB$ at a common legacy start. Panel A averages each future conditional one-year rate under physical probabilities. Panel B subtracts expected log consumption levels.}
+
+At date zero, consumption is the same in both economies. Next year's expected log consumption is slightly lower under $BA$ because less is spent on the established process. By year two the expected log consumption gap has turned positive. These are probability-weighted paths. Starting from a legacy economy, the probability of being open at $t$ is $\omega_1[1-(\varphi-p)^t]$ by iteration of \eqref{eq:P}. Outcomes along a single path can move in either direction.
+
+
+\sect{A benchmark that matches every initial price}\label{sec:matched}
+A comparison against an economy without innovation changes too much at once. We therefore construct a fixed-transition economy. Set an exogenous opening probability of $0.49036023$ and require legacy overhead of $0.05318266$ of production. Use full-precision benchmark values. The overhead consumes exactly the goods and capacity previously used by discovery. Reoptimise implementation in both states.
+
+By conditional optimality at the original $d_0$, this economy has exactly the original implementation policies. The resource, growth and transition laws then coincide. It follows that the consumption process, welfare, every Arrow price and every maturity match. Observing the economy at this point cannot distinguish the two mechanisms.
+
+\sub{Change the upside after matching}
+Raise or lower only the good open-state productivity draw $z_1^+$. The change is permanent and announced before investment. In the fixed economy, legacy implementation and transitions remain unchanged. With log utility and a binding open quota throughout this experiment, the legacy rate is constant. When discovery responds to prospects, Section~\ref{sec:dot} predicts reallocation.
+
+\tb
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+\textbf{Rule} & $z_1^+$ & $100d_0$ & $100p$ & $100r_0^n$ & $100\bar r$\\
+\midrule
+Fixed opening & .205 & 5.318 & 49.04 & 3.6419 & 3.9952\\
+Endogenous & .205 & 4.664 & 46.16 & 3.6653 & 3.9962\\
+\midrule
+Both & .245 & 5.318 & 49.04 & 3.6419 & 4.1232\\
+\midrule
+Fixed opening & .285 & 5.318 & 49.04 & 3.6419 & 4.2507\\
+Endogenous & .285 & 5.823 & 50.92 & 3.6218 & 4.2519\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 3}{The control keeps a paid overhead and an exogenous opening rate. The supplementary data also contain a free-opening economy, which has a different resource budget.}
+
+The legacy rate separates by 2.02 basis points after the positive change. The stationary means separate by only 0.11 basis points. The most informative measurements are the immediate change in discovery and the probability of opening, which move by 0.50 and 1.88 percentage points respectively.
+
+The contrast tests endogenous discovery against one fixed-transition rule. A conventional research model with a responsive search decision can reproduce it. The order experiment and the independent tests in Section~\ref{sec:test} address a different question.
+
+\sect{Capacity can move two rates apart}\label{sec:capacity}
+An increase in $K$ frees capacity for both activities. For the benchmark $AB$ procedure, the legacy quota ceases to bind near $K=0.1214753$. The open quota releases at $K=0.1465924$. Between these values the open state takes up a larger share of its productive resources than the legacy state. In that region the price of the certain good depends strongly on the possibility of a change in the consumption share.
+\fig{capacity}
+\capn{Figure 4}{Annual rates and the shadow value of an additional unit of current investment capacity. Shading indicates a slack legacy quota and a binding open quota. The dashed line is the stationary arithmetic mean short rate.}
+
+\tb
+\begin{tabularx}{\linewidth}{@{}Lrrrrrr@{}}
+\toprule
+\textbf{Limit} & $100 r_0^n$ & $100 r_1^n$ & $100\bar r$ & $100\bar g$ & $\psi_0$ & $\psi_1$\\
+\midrule
+6\% & 3.548 & 4.082 & 3.858 & 1.254 & 0.876 & 2.334\\
+10\% & 3.642 & 4.398 & 4.123 & 1.512 & 0.292 & 1.200\\
+12\% & 3.677 & 4.512 & 4.221 & 1.608 & 0.019 & 0.670\\
+14\% & 2.564 & 5.189 & 4.281 & 1.664 & 0 & 0.162\\
+16\% & 2.145 & 5.431 & 4.295 & 1.678 & 0 & 0\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 4}{The shadow values are in units of today's good per incremental unit of real investment capacity. They are not annual interest rates.}
+
+At $K=14\%$, the consumption shares are $s_0=0.87767$ and $s_1=0.86$. Moving from legacy to open now implies an extra reduction in consumption relative to output. A sure payment next year becomes more valuable to a household currently in the legacy state. When already open, a transition back to legacy reverses the effect. Appendix~\ref{sec:conditions} derives local slopes. A small earlier dip near the start of discovery also rules out a globally monotone response.
+
+\sect{How the yield curve reveals the mechanism}
+Equation~\eqref{eq:Q} prices a real claim to a single good at maturity. The pricing matrix is held fixed along the policy of each economy. We do not roll the initial short rate forward as if it were permanent.
+\fig{bonds}
+\capn{Figure 5}{Annual effective yields in percent, by starting state. Both curves approach the same limiting yield within each panel. The vertical scales differ. The first-year gap widens when only the open state uses the whole quota.}
+
+\tb
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{$K=10\%$} & \multicolumn{2}{c}{$K=14\%$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Maturity} & \textbf{Legacy} & \textbf{Open} & \textbf{Legacy} & \textbf{Open}\\
+\midrule
+1 year & 3.642 & 4.398 & 2.564 & 5.189\\
+2 years & 3.826 & 4.292 & 3.255 & 4.819\\
+5 years & 3.997 & 4.193 & 3.851 & 4.501\\
+10 years & 4.059 & 4.157 & 4.064 & 4.389\\
+30 years & 4.101 & 4.134 & 4.205 & 4.314\\
+Limit & 4.122 & 4.122 & 4.276 & 4.276\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 5}{Annual effective percentages under procedure $AB$. Values come from matrix powers and the dominant eigenvalue.}
+
+\sub{An observable distinction}
+In the benchmark, switching permanently to $BA$ lowers the one-year rate from a legacy start. The two-year yield already moves the other way, from about 3.826\% to 3.856\%. A forecast about a long-run increase cannot substitute for a forecast about the initial short rate.
+
+Equation~\eqref{eq:termgap} explains a further reversal. The mean log short rate exceeds the limiting log yield by 0.098 bp at $K=10\%$. It lies 0.321 bp below it at $K=14\%$. The values of $J(v^P)$ and $J(b)$ change relative size, even though the preference parameters are unchanged.
+
+\sect{Sensitivity and counterexamples}\label{sec:robust}
+We solve for both procedures at all $3^6\times2=1{,}458$ combinations below. The grid varies the quota, patience, survival, verification productivity, relative risk aversion and the two open-state technology loadings. Other primitives are held fixed.
+\[
+\begin{aligned}
+ K&\in\{.04,.10,.15\}, &\beta&\in\{.96,.975,.985\}, &
+ \varphi&\in\{.40,.72,.90\},\\
+ \alpha&\in\{8,28,50\}, &\gamma&\in\{1,2,4\},&
+ z_1^-&\in\{.025,.065\},\\
+ z_1^+&\in\{.12,.245,.32\}.&&&&
+\end{aligned}
+\]
+\tb
+\begin{tabularx}{\linewidth}{@{}Lrrrrrr@{}}
+\toprule
+\textbf{Risk aversion} & \textbf{Pairs} & \textbf{No search} & \textbf{Starts} & \textbf{Rate falls} & \textbf{Flat} & \textbf{Rises}\\
+\midrule
+$\gamma=1$ & 486 & 100 & 10 & 322 & 113 & 51\\
+$\gamma=2$ & 486 & 123 & 11 & 312 & 134 & 40\\
+$\gamma=4$ & 486 & 183 & 9 & 291 & 186 & 9\\
+\midrule
+Total & 1,458 & 406 & 30 & 925 & 433 & 100\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 6}{The last three columns classify the legacy one-year rate, $BA$ relative to $AB$, using a tolerance of $10^{-10}$ in decimal units. No search means inactive in both procedures. Starts means activation under $BA$ only. Neither count is an extra rate category.}
+
+Across 1,052 pairs with search under $BA$, stationary log growth, arithmetic mean short rates and limiting annual yields rise. Of those, 925 have a lower initial legacy rate. In three high-risk-aversion cases the mean \emph{log} short rate falls even though the arithmetic mean rises. These counts describe a selected design. They have no sampling interpretation.
+
+\sub{Two ways to overturn a tempting generalisation}
+\textbf{The short rate can rise.} At $\beta=.985$, $K=.15$, $\alpha=8$ and $Z_1\in\{.065,.12\}$, keep other inputs at their log benchmark. Neither quota binds. The legacy consumption share falls from .86384 to .85539. The initial rate increases by 55.85 bp. Equal consumption shares were doing real work in Proposition~6.
+
+\textbf{The long yield can fall.} In an additional stress chosen to find a counterexample, set $k=.15$, $\alpha=70$ and $Z_1\in\{-.55,.75\}$. Both quotas bind. Growth rises by 0.56 bp and the consumption-equivalent gain is 0.215\%. The stationary mean short rate and limiting yield both fall by about 0.64 bp. Exposure to low-consumption outcomes raises the value of insurance. This stress lies outside the grid.
+
+
+\sect{What is a better procedure worth?}\label{sec:welfare}
+When the negotiation sequence is a design choice, a positive change in $q$ may be costly to obtain. The relevant criterion is the welfare gain after paying for the change.
+
+\sub{A permanent change}
+With log preferences the uniform proportional increase in baseline consumption that matches an alternative allocation in expected utility, starting in state $i$, is
+\begin{equation}
+ \mathrm{CE}_i=\exp[(1-\beta)(v_i^{\rm alt}-v_i^{\rm base})]-1 .
+\end{equation}
+For $\gamma>1$, homogeneity gives $(v_i^{\rm alt}/v_i^{\rm base})^{1/(1-\gamma)}-1$. Comparing the two permanent procedures in Table~2 from a legacy start gives a 1.0343\% consumption-equivalent gain. This is the gain for the hypothetical owner of the whole production stream. It is highly sensitive to the assumed persistence and aggregate importance of an open design.
+
+\sub{A single use with a real implementation cost}
+Consider instead a one-off choice before today's talks. A mediator can offer $BA$ in place of $AB$, for a real resource cost of $\tau Y$ paid today. The cost reduces consumption, and the mediator uses no scarce engineering slots. From next year onward the mutual returns to $AB$. Write $v,\Delta$ for the baseline values. The alternative is worthwhile if
+\begin{equation}
+ \max_{\mathcal A_0}\left\{\log(1-x-d-\tau)+B g_0(x)+
+                  \beta[v_0+q_{BA} f(d)\Delta]\right\}\ge v_0 .
+\end{equation}
+The value is strictly decreasing in $\tau$ for $0\le\tau<1-K$. At zero price the gain in normalised utility is $0.029916$. Both uses share the full quota at zero and at the break-even price. Thus the allocation conditional on switching is unchanged over that interval. Solving the equality yields $\tau^*=0.026526$. The numerical solver reoptimises at each candidate cost and verifies this boundary. A charge of 0.05 would be rejected.
+
+This large illustrative threshold reflects the assumption that one negotiation can change the entire economy's opportunity state. Applying it to a platform fee would greatly overstate what a platform can capture. A payment to another household is also a transfer, whereas $\tau Y$ is a real resource use. A user fee requires a separate participation problem.
+
+\sub{Why the shadow value can rise}
+At $K=.10$ the legacy capacity shadow rises from 0.2921 to 0.3217 goods per additional unit when $AB$ changes to $BA$. Increased value from search makes the bottleneck more costly exactly as the conditional one-year safe rate falls. Observing the short rate alone cannot reveal the cost of this bottleneck.
+
+\sect{The classical control and its exact limit}\label{sec:classical}
+The equilibrium treats $q$ as a sufficient statistic for the procedure. To find out what the operator notation buys, hold fixed the economic optimisation, information dates, feasibility and terminal payoffs.
+
+\pr{Proposition 7}{Every sequence of the real rotations and classification channels specified here has a two-coordinate classical state realisation. With matched coordinates the two descriptions give the same allocations and prices, including off the benchmark.}
+
+Start with $(X_c,Z_c)=(0,1)$ in the real unit disk. For every discussion and classification update the coordinates according to
+\begin{align}
+ U_\theta:\ (X_c,Z_c)&\longmapsto
+ (X_c\cos\theta+Z_c\sin\theta,\ Z_c\cos\theta-X_c\sin\theta),\\
+ \mathcal D_h:\ (X_c,Z_c)&\longmapsto(hX_c,Z_c),\qquad
+ q=(1-Z_c)/2 .
+\end{align}
+These are exactly the transformations of $(\Tr X\rho,\Tr Z\rho)$ by direct matrix multiplication. They preserve the disk. Induction gives equality after any sequence, using a reset to the recorded direction for a projective outcome. A conventional Bernoulli draw with this $q$ generates the same outcome. The Bellman maps are equal, so Proposition~1 gives the same rules and \eqref{eq:Q} gives all the same bond prices. \hfill$\square$
+
+\tb
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\textbf{Representation or restriction} & $q$ & $100d_0$ & $100r_0^n$ & $100\bar r$\\
+\midrule
+No openings & .00000 & 0.000 & 3.6874 & 3.6874\\
+Full dephasing after discussion & .40921 & 4.914 & 3.6567 & 4.0438\\
+Retained state, $AB$ & .63319 & 5.318 & 3.6419 & 4.1232\\
+Signed classical coordinates & .63319 & 5.318 & 3.6419 & 4.1232\\
+\bottomrule
+\end{tabularx}\te
+\capn{Table 7}{Switching off memory changes behaviour. Rewriting the same memory in real coordinates changes no behaviour. The zero-opening row starts in the legacy state.}
+
+A diagonal distribution alone loses the sign of $X_c$. Two histories with $X_c=\pm\sin a$ and the same $Z_c=\cos a$ agree on today's choice frequency but can disagree after the same final discussion. A richer classical state can retain that sign. The defensible research question is whether the restrictions across sequences generalise to unseen settings and earn their complexity.
+
+\sect{An experiment that can reject the model}\label{sec:test}
+It is unnecessary to ask one person to repeat an irreversible negotiation. Randomise independent teams or, if they share buyers, connected groups. Give all teams the same information, eligibility and funding terms. Randomise the order of a design discussion and a private, nonbinding classification. Cross this with two final framings calibrated to opposite signs $+b,-b$ in separate pilot data. Freeze the mapping before evaluation.
+
+\sub{Two restrictions on sequences}
+The observable direction is the selection of a new verifiable use before implementation. Equations~\eqref{eq:q}--\eqref{eq:order} predict
+\begin{align}
+ q_{AB}(b)+q_{AB}(-b)&=q_{BA}(b)+q_{BA}(-b),\\
+ \frac{q_{AB}(b)-q_{AB}(-b)}{q_{BA}(b)-q_{BA}(-b)}&=h\quad
+ \text{when the denominator is nonzero}.
+\end{align}
+At $b=\pm.75$ the two $AB$ values are .63319 and .18522. The two $BA$ values are .73936 and .07905. The contrast changes sign. A change in the actual contract menu would confound this test. Heterogeneity can also change the ratio, so a pooled estimate is generally a weighted contrast.
+
+\sub{A second experiment separates intent from verification}
+Randomise assigned verification inputs at doses $d,2d,3d$ in an independent arm with fixed $q$. Measure verified opportunities in the whole assigned cohort, including those that never start. Put $R=p(2d)/p(d)$ where $p(d)>0$. If the assumed verification law holds,
+\begin{equation}
+ e^{-\alpha d}=R-1,\quad \alpha=-\log(R-1)/d,\quad
+ q=\frac{p(d)}{2-R},\quad p(3d)=p(d)[1+(R-1)+(R-1)^2].
+\end{equation}
+The first two doses identify the parameters if $1<R<2$ and $q\le1$. The third tests the restriction. At $d=.01$ the baseline predicts .15464, .27151 and .35984. The Poisson alternative in Section~\ref{sec:law} also satisfies the third-dose relation but implies fitted saturation $q=1$. Compare the inferred saturation with the independently measured direction probability. The third dose alone cannot distinguish the laws.
+
+\sub{A threshold can hide in aggregate prices}
+For an illustration selected after solving, set $K=.05$ and $b=-.75$. The threshold is .11815. The $BA$ procedure leaves search inactive. Under $AB$, discovery absorbs 0.913 goods per 100 and the long-run open share rises from zero to 12.98\%. The average short rate rises only 1.18 bp. Proposal histories carry information that an average price discards.
+
+\sect{From evidence to a funding protocol}\label{sec:finance}
+\sub{Empirical discipline}
+Record proposed, rejected, signed, funded, delivered and failed work with dates, capital locked and subsequent feasible orders. Define novelty from past product and customer data before viewing outcomes. Estimate pooled parameters on a training sample. Hold out entire teams, negotiation scripts and markets. Report log scores, reliability, treatment effects with assignment-level uncertainty, and changes in later production. Compare an order-blind model, a flexible history-dependent model, the signed realisation and the proposed restrictions. The exact realisation should tie by construction.
+
+Moving from these trials to macro prices requires a second step. Estimate sector weights, persistence, common exposure, consumption responses and displacement of other work. Match a subset of moments such as search expenditure and survival. Reserve consumption risk, future productivity and real term premia for validation. A discount factor fitted to the safe rate cannot validate that rate.
+
+\sub{A bridge to the earlier capital model}
+For a small price-taking transaction, let $A$ be cash available after operating costs in one year and $F$ the debt promise. Given a loan amount $B_L$ and an equity subscription $E_L$, separate participation conditions are
+\begin{align}
+ \mathcal P_i[\min(A,F)]&=B_L+\mathcal C_D,\\
+ \theta\,\mathcal P_i[(A-F)_+]&=E_L+\mathcal C_E ,
+\end{align}
+where $\theta$ is the ownership sold and $\mathcal C_D,\mathcal C_E$ are distinct incremental private costs of locking scarce capital, expressed in present goods. Use zero if there is no separate constraint. With contract-dependent performance the entire law must be evaluated at the stated terms. Only private, enforceable cash flows can be promised.
+
+For an invoice layer committing $X_j$, losing principal $\ell_j$ and earning rate $r_j$ on a fraction $Y_j^{\rm pay}$ for one model year, solve the same condition,
+\begin{equation}
+ r_j=\frac{X_j(1-D_i)+\mathcal C_j+\mathcal P_i[\ell_j]}
+                {X_j\,\mathcal P_i[Y_j^{\rm pay}]} .
+\end{equation}
+The denominator must be positive. The shadow $\psi_i$ prices a real aggregate constraint. A claim-specific cost $\mathcal C_j$ needs its own evidence about displaced transactions. The two are not automatically interchangeable.
+
+The USD protocol requires its actual currency curve, payment dates, recovery lags and waterfall. Retain the external 4\% control from the earlier experiments when testing the credit layer. Nothing in the annual real model sets an executable 45-day nominal quote.
+
+
+\sect{Conclusion}
+Why would a better way of agreeing on a project lower today's real rate? The toolmaker has a fixed team. An improvement in the chance of obtaining a valuable new design makes it rational to divert some engineers from the existing process. Households expect marginally fewer goods next year than they would otherwise have had. They value a sure payment next year more highly. Its yield falls.
+
+The prospects beyond that first year have improved. More often, a useful design is ready to implement. Under the conditions of Proposition~6 the economy spends enough extra time using the new process to raise stationary expected log growth. Provided the additional risk is small enough, the average short rate rises as well. A long bond prices the whole path, with greater weight on outcomes where consumption is scarce.
+
+\sub{What is derived}
+The model determines a saving policy, a threshold for financing discovery, a rule for allocating real investment capacity and a yield at each maturity. It gives two equivalent ways of reading the real short rate, from marginal consumption and from marginal productive value net of risk and the scarcity of implementation capacity.
+
+A full description of the underlying state also shows when further modelling is unnecessary. If two negotiation processes induce the same transition and payoff laws for every feasible action, an investor holding the same claims obtains the same prices. In particular, the classical signed state and the real-plane quantum instrument agree exactly.
+
+\sub{What can still fail}
+The high-risk counterexample shows that a welfare gain can accompany lower rates at both horizons. If firms cannot appropriate the benefits of discovery, the common owner's spending may be unattainable. If an industry has many independent small experiments, aggregation can remove much of the consumption risk. A richer economy must determine how these effects interact with public goods, missing claims and concentrated balance sheets.
+
+\sub{The next empirical decision}
+The most useful first observation is the response of attempts to a change in the value of a future order. Record both the new attempts and the work that was displaced. If the opportunity set and effort stay fixed under plausible interventions, the controlled transition loses its economic justification. If the opportunity set responds but the operator restrictions fail, the endogenous discovery model can stand with another transition law. Either outcome would materially change how we should model a funding protocol.
+
+\appendix
+\sect{Classical limits and a transition experiment}\label{sec:limits}
+\sub{Consumption-based pricing}
+The intertemporal choice belongs to the saving tradition of Ramsey (1928). The marginal-utility pricing step is standard consumption-based asset pricing (Cochrane, 2005). If $\log(C'/C)$ has a supplied normal law with mean $\mu$ and variance $\sigma^2$, the exponential moment of \eqref{eq:M} gives
+\begin{equation}
+ y=-\log\beta+\gamma\mu-\tfrac12\gamma^2\sigma^2.
+\end{equation}
+This is an external-law check. The benchmark has a finite mixture of growth outcomes and endogenous spending. It uses the exact expectation in \eqref{eq:rate}.
+
+\sub{A productive representative household without discovery}
+Set $Z_0$ and $Z_1$ equal in law. The open label has no incremental value, $d=0$, and the policy is common across states. Let $G=G(x,Z)$, $s=1-x$ and $G_x=Z-kx$. For $\gamma>1$ evaluate the constant policy in \eqref{eq:evaluation} to get
+\[
+ v=\frac{s^{1-\gamma}}{(1-\gamma)(1-\beta\E G^{1-\gamma})}.
+\]
+Substitution into \eqref{eq:x} gives a scalar equation for an interior choice, also valid by direct calculation at $\gamma=1$,
+\begin{equation}
+ H(x)=\beta\,\E[G^{-\gamma}(G+(1-x)G_x)]-1=0.
+\end{equation}
+If $G_x\ge0$ in every outcome, the derivative is negative. For the quadratic with $\gamma\ge1$ the full derivative is
+\[
+ H'(x)=\beta\E[G^{-\gamma}((1-x)G_{xx}
+       -\gamma G_x-\gamma(1-x)G_x^2/G)] .
+\]
+The tested one-state roots are chosen by the sign of $H$ at the feasible boundaries and otherwise bracketed. Optimality also follows by the strictly concave Bellman problem. With the benchmark legacy coefficients, $K=.10$ and log preferences, $x=.0605294$ and $r=3.68743\%$. The independent one-state solver and the two-state solver give identical decisions in twelve such checks.
+
+\sub{A timing control}
+For a deterministic one-state log economy, suppose a higher binding quota is announced for next year. Today's investment maximises $\log(1-x)+B\log G(x)$ and remains fixed. Tomorrow's investment rises from $x$ to $x'$. Today's gross rate becomes $G(x)(1-x')/[\beta(1-x)]$. It falls. The eventual stationary gross rate is $G(x')/\beta$, higher if $G$ increases. A sign reversal alone cannot identify the agreement mechanism.
+
+\sect{When a capacity limit ceases to bind}\label{sec:conditions}
+Maintain log utility and an interior legacy split. In this appendix a subscript $K$ denotes a derivative with respect to a permanent change in the cap. Differentiating the optimal Bellman values by the envelope theorem and subtracting yields
+\begin{equation}
+ \Delta_K=\frac{\lambda_1-\lambda_0}{1-\beta\varphi+\beta p}.
+\end{equation}
+Here $\lambda_i$ is in reduced utility units. For instance, the full derivative of the vector of values is $(I-\beta P)^{-1}\lambda$. Using the current goods multipliers $\psi_i$ here without conversion would give the wrong result.
+
+\sub{When both quotas bind}
+Use $x_0+d=K$ and $B g_0'(x_0)=\beta\Delta q f'(d)$. Log differentiation at fixed $q$ gives
+\begin{equation}
+ x_{0,K}=\frac{\alpha-\Delta_K/\Delta}
+                    {\alpha-g_0''/g_0'} .
+\end{equation}
+The sign can be negative just as discovery begins to attract investment. In the benchmark, search first becomes active near $K=.015681$. Legacy implementation then falls locally until $K=.023130$. The legacy annual rate moves from 3.48835\% to 3.47399\%. A quota change is a different intervention from a change in $q$.
+
+\sub{When only the open quota binds}
+Let $u=x_0+d$, $J=B g_0$ and $s_0=1-u$. The two marginal conditions now satisfy $J'(x_0)=\beta\Delta q f'(d)=1/s_0$. Differentiating them yields
+\begin{equation}
+ u_K=\frac{\Delta_K/\Delta}
+ {\alpha[1-1/(s_0^2 J'')]+1/s_0},\quad
+ x_{0,K}=\frac{u_K}{s_0^2 J''},\quad d_K=u_K-x_{0,K}.
+\end{equation}
+Since $\lambda_1>0$ and $\lambda_0=0$, we have $u_K>0$, $x_{0,K}<0$ and $d_K>0$. If $u_K<1$ then $s_0/s_1>1$ rises. The discount price $D_0=\beta\E_0[G_0^{-1}](1+p[s_0/s_1-1])$ increases whenever $\E_0[G'_0/G_0^2]>0$. In the open state $D_1=\beta\E_1[G_1^{-1}](\varphi+(1-\varphi)s_1/s_0)$ falls if $\E_1[G'_1/G_1^2]\ge0$.
+
+At $K=.14$, $x_{0,K}=-.0009073$ and $d_K=.0198220$. The derivatives of the two net rates are $-.6267671$ and $+.3659738$. A local one-percentage-point change corresponds to approximately $-62.68$ and $+36.60$ bp. These are tangent slopes. Finite changes that cross a constraint boundary require resolving the model.
+
+
+\sect{Numerical solution and independent checks}\label{sec:numeric}
+\sub{Global policy improvement}
+\begin{enumerate}
+\item Start at zero spending. For any candidate policy evaluate \eqref{eq:evaluation} with a two-by-two linear solve. Compute $\Delta$.
+\item At each candidate $d$, maximise the normalised objective $J_0$ over $0\le x\le K-d$. Test derivative signs at both endpoints. Otherwise bracket its unique zero. Write the resulting value as $\widehat J_0(d)$.
+\item Its derivative is $J_{0,d}-\max(0,J_{0,x})$ at the conditional maximiser. The second term accounts for the moving upper bound $K-d$. Maximise over $d$ by endpoint tests and bracketing. If $\Delta\le0$, set $d=0$ directly. Repeat the one-dimensional $x$ step in state one.
+\item Re-evaluate the new policy. Stop when the largest change of a control is below $2\times10^{-12}$ and recheck feasibility, multipliers, Euler prices and Bellman residuals. The code fails explicitly if the iteration limit is reached.
+\end{enumerate}
+All expectations integrate the exact discrete shocks. There are no Monte Carlo seeds or finite simulation horizons in the estimates of stationary moments. The 20-year transition file and Figure~3's shorter display window have no effect on stationary moments.
+
+\sub{A check over the continuous feasible set}
+Given a candidate value $\widehat v$ and current pair $w=(x,d)$, concavity bounds the best possible improvement by the support function of the feasible triangle,
+\begin{equation}
+ 0\le\max_{\mathcal A_0}J_0-J_0(w)\le
+ K\max(0,J_{0,x},J_{0,d})-xJ_{0,x}-dJ_{0,d}.
+\end{equation}
+Restrict to $d=0$ where discovery is dominated or unavailable. Add the absolute policy evaluation error, take the maximum over states and divide by $1-\chi$. This bounds normalised value error in exact arithmetic. We use the conservative lower bound on $G$ from the endpoints of the concave quadratic to bound $\chi$ above. The largest computed indicator over the paired grid was $6.69\times10^{-12}$. This figure is subject to roundoff.
+
+\sub{Cross-checks}
+A second implementation enumerated candidate search optima and checked the objective on a $1{,}001$ by $1{,}001$ triangular parameter grid at six points, using $K=.06,.10,.14$ and $\gamma=1,2$. Policies and effective short rates agree to within $10^{-12}$. The scalar log reduction provides a separate calculation for every log grid cell. Its largest difference in controls or values was $6.83\times10^{-13}$. The checks test the specified equations. They cannot validate the model's behavioural assumptions.
+
+\sect{A replication guide}
+Run the scripts from the root of the accompanying source package. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8 were used for the reported run. The environment file also records the version of ReportLab used for the diagram. All simulated parameters are in the package. No network access or external data is needed once dependencies are installed.
+
+\tb
+\begin{tabularx}{\linewidth}{@{}P{.32\linewidth}L@{}}
+\toprule
+\textbf{Source or table} & \textbf{What to check}\\
+\midrule
+\texttt{src/model.py} & Primitives, density evolution, policy improvement, exact policy evaluation, scalar check and term prices.\\
+\texttt{src/experiments.py} & Main counterfactuals, conditional paths, parametric comparisons and analytical identities.\\
+\texttt{src/independent.py} & Independent implementation, alternative objective checks and derivatives near a change in the active constraint.\\
+\texttt{src/diagnostics.py} & Paired outcome counts, stress cases, one-state benchmark and one-use adoption decision.\\
+\texttt{src/extra.py} & Thresholds for early activation and delegated effort choices.\\
+\texttt{src/verify.py} & Price trace, claim splitting, six threshold brackets, rate comparisons and derivative checks.\\
+\texttt{data/scenarios.csv} & Baseline, procedure effects, risk aversion, fixed capacity and the activation example.\\
+\texttt{data/matched\_transition.csv} & Conditional prices before and after a change in open-state productivity, including the fixed-overhead control.\\
+\texttt{data/robustness.csv} & Each comparison in Table~6. Outcome columns are $BA$ minus $AB$. Input columns give levels.\\
+\texttt{data/checks.json} & Baseline pricing matrices, slopes, critical capacities, numerical tolerances and package versions.\\
+\texttt{data/bonds.csv} & Real discount factors and effective yields from one to fifty years.\\
+\texttt{src/figures.py} & Vector graphics used in this paper.\\
+\bottomrule
+\end{tabularx}\te
+
+\sub{Conventions that affect replication}
+The survival probability $\varphi$ is called \texttt{r} in the parameter object. The symbol $\alpha$ is \texttt{a}. The probability \texttt{q} already integrates the negotiation procedure. A change in \texttt{q} triggers full optimisation. Shares and rates are stored as decimals. \texttt{mean\_net} is $\E_\omega[R-1]$, \texttt{mean\_log} is $\E_\omega[\log R]$ and \texttt{long\_net} is $\exp(y_\infty)-1$. The simulated output-growth moment is an expected log change.
+
+Run \texttt{python run.py} to regenerate the data, figures and checks. The calculations use exact integration over two shocks in each state. The editable manuscript is the LaTeX source in the paper directory.
+
+\clearpage
+\section*{References and research status}
+\pdfbookmark[1]{References and research status}{refs}
+\begingroup\fontsize{10.8}{13.8}\selectfont
+\setlength{\parskip}{7pt}
+Chiu, J., C. Meh and R. Wright (2017). \link{https://doi.org/10.1111/iere.12210}{Innovation and growth with financial, and other, frictions}. \emph{International Economic Review} 58(1), 95--125.
+
+Cochrane, J. H. (2005). \link{https://press.princeton.edu/books/hardcover/9780691121376/asset-pricing}{\emph{Asset Pricing}}, revised edition. Princeton University Press. Chapter 1.
+
+Dogan, A. and O. Ozturk (2026). \link{https://www.bankofengland.co.uk/working-paper/2026/innovation-financial-frictions-and-persistent-effects-of-monetary-policy}{Innovation, financial frictions, and persistent effects of monetary policy}. Bank of England Staff Working Paper, 4 September.
+
+Fornaro, L. and M. Wolf (2023). \link{https://doi.org/10.1016/j.jmoneco.2023.04.003}{The scars of supply shocks. Implications for monetary policy}. \emph{Journal of Monetary Economics} 140, 18--36.
+
+Hansen, L. P. and J. A. Scheinkman (2009). \link{https://www.nber.org/papers/w12650}{Long-term risk. An operator approach}. \emph{Econometrica} 77(1), 177--234. Link to working paper.
+
+Kung, H. and L. Schmid (2015). \link{https://doi.org/10.1111/jofi.12241}{Innovation, growth, and asset prices}. \emph{Journal of Finance} 70(3), 1001--1037.
+
+Lindblad, G. (1976). \link{https://doi.org/10.1007/BF01608499}{On the generators of quantum dynamical semigroups}. \emph{Communications in Mathematical Physics} 48, 119--130. Mathematical background for the channel in Section~\ref{sec:instrument}.
+
+Malamud, S. and F. Zucchi (2019). \link{https://doi.org/10.1016/j.jfineco.2018.11.002}{Liquidity, innovation, and endogenous growth}. \emph{Journal of Financial Economics} 132(2), 519--541.
+
+Nanda, R. and M. Rhodes-Kropf (2017). \link{https://doi.org/10.1287/mnsc.2015.2350}{Financing risk and innovation}. \emph{Management Science} 63(4), 901--918.
+
+Ramsey, F. P. (1928). \link{https://doi.org/10.2307/2224098}{A mathematical theory of saving}. \emph{Economic Journal} 38(152), 543--559.
+
+Reis, R. (2025). \link{https://cepr.org/publications/dp20071}{The four R-stars. From interest rates to inflation and back}. CEPR Discussion Paper 20071.
+
+Rodriguez, A. (2026). \link{https://github.com/yieldfabric/yieldfabric-thesis/tree/d7677dfa4a3e2f1d4689f0b154561d1515339f23}{\emph{The Alignment Economy and Human Quantum Diversity}}. Version 1.0.2026, Parts I--III. The linked repository snapshot fixes the source definitions.
+
+Wang, Z., T. Solloway, R. M. Shiffrin and J. R. Busemeyer (2014). \link{https://doi.org/10.1073/pnas.1407756111}{Context effects produced by question orders reveal quantum nature of human judgments}. \emph{Proceedings of the National Academy of Sciences} 111(26), 9431--9436.
+
+YieldFabric (2026). \emph{The Price of an Agreement. Equity, Debt and Liquidity in the Alignment Economy}. Working chapter II.14, 14 December. Internal research brief.
+
+\sub{Research status}
+Prepared for review within the YieldFabric research programme. YieldFabric is developing a funding protocol related to the application in Section~\ref{sec:finance}. The work uses synthetic examples and AI-assisted mathematical development, coding and writing. No human-subject data were collected. Independent academic review, declaration of author contributions and confirmation of all relevant interests remain necessary before journal submission.
+\endgroup
+\end{document}
+
