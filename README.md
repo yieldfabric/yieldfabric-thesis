@@ -4,7 +4,44 @@
 
 Author: Arturo Rodriguez
 
-Version: 1.0.2026
+Version: 1.1.2026
+
+---
+
+## Technical abstract
+
+*The formal objects and results in brief. The argument in plain language starts at [What this is about](#what-this-is-about).*
+
+**Objects.** Each person h is a density matrix ρ_h and a set of Hermitian operators A_h^(k) on one shared Hilbert space. Operators of different people need not commute, and QDiv(Φ) is the mean over pairs of people of the summed squared Frobenius norms of their commutators. An organisation is a graph C on the population Φ. The economy is the state ρ(C, Φ): the tensor product of the ρ_h with a quantum channel (a CPTP map) applied for each link of C. Channels that share a person do not in general commute, so the order of interactions matters ([Part II](PART_II.md), §II.2–II.5).
+
+**One cost functional, two observables.**
+
+```text
+H(C, Φ; M) = Tr[M ρ(C, Φ)] + μ|C| + ν QDiv(Φ)
+
+H_classical = Σ_g P(g) Σ_(i,j) w_ij^(g) · d_C(i, j)
+H_quantum   = Σ_g P(g) Σ_(i,j) w_ij^(g) · (1 − Q_C(i, j; Φ, g))
+```
+
+Here μ is the cost of keeping a link, P(g) the distribution of goals and w_ij^(g) the weight of a pair in goal g. The first observable is diagonal. It gives the routing cost of known work, the shortest-path distance d_C between the pairs a goal needs, and it can be computed without the quantum framing. The second reads the off-diagonal part of the state. Q_C ∈ [0, 1] is how close the channel composed along the best path brings a pair to an entangled target, so 1 − Q_C is the part of an agreement the pair cannot form. §II.6 reads it as the cost of work on goals that do not yet exist.
+
+**Hierarchy against network.** For a star against the complete graph the comparison is in closed form. The star saves L = (N − 1)(N − 2)/2 links. With pair weights of mean one its expected excess on the first measurement is L(1 − μ), so the two break even at μ = 1. With a share λ of new work its excess is
+
+```text
+Δ(λ) = (1 − λ)D + λG − μL
+```
+
+where D is its detour on known work and G its forming gap on new work. When D < μL < G the hierarchy is cheaper exactly when λ < λ* = (μL − D)/(G − D). A hierarchy built for one known goal has D = 0 and λ* = μL/G, which tends to μ/(q_p − q_r²) in a large population, with q_r and q_p the qualities of a reporting line and a peer link. At μ = 0.3 that is 0.20 for five people and 0.31 in the limit. AI is a tool on the links. It lowers μ, which favours the network, and it raises link quality, which favours the hierarchy in the reference implementation (§II.5, §II.6 and [§II.16](PART_II_HIERARCHY.md)).
+
+**The real rate.** [Parts IV–VI](PARTS_IV_VI.md) take the same functional to capital. Let M be the negative of a household's utility over the consent outcomes E_n, and maximise over the order of meetings, investment and a liquid reserve. At the chosen order the real rate r over the term T satisfies
+
+```text
+1 + rT = 1 / Tr(ϱ Σ_n m_n E_n)
+```
+
+where ϱ is built from the state the meetings leave and m_n is the discount factor when n proposals are accepted. In the worked example, moving one meeting from first to last raises acceptance from 28.00% to 53.57% and moves the rate by less than 0.2 basis points ([Part IV](PART_IV.md), §IV.7–IV.9).
+
+**Standing.** The quantum formalism is a working language and not a claim that people are quantum systems (§II.1). The verdict of the second measurement rests on the assumption that reporting lines carry lower quality than peer links, and the rankings are unchanged when the entangled target is replaced by a separable one (§II.8). A classical process that keeps the same history reproduces the decisions in Parts IV–VI. Whether negotiation shows order effects that no classical model can reproduce is an open question. Its test is specified (§II.9 and the [papers](papers/README.md)) and has not been run. All numbers are synthetic, and those quoted here are reproduced by the Rust workspace `yieldfabric-thesis-sim-rust`. At N = 5 and μ = 0.3, with a broad distribution of goals, the tree costs more than the complete graph on both measurements in all 10,000 random populations.
 
 ---
 
