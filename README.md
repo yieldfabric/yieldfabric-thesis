@@ -8,9 +8,11 @@ Version: 1.1.2026
 
 ---
 
+**Not here for the mathematics?** Skip the abstract below and start at [What this is about](#what-this-is-about), where the argument is told in plain language.
+
 ## Technical abstract
 
-*The formal objects and results in brief. The argument in plain language starts at [What this is about](#what-this-is-about).*
+*The formal objects and results in brief.*
 
 **Objects.** Each person h is a density matrix ρ_h and a set of Hermitian operators A_h^(k) on one shared Hilbert space. Operators of different people need not commute, and QDiv(Φ) is the mean over pairs of people of the summed squared Frobenius norms of their commutators. An organisation is a graph C on the population Φ. The economy is the state ρ(C, Φ): the tensor product of the ρ_h with a quantum channel (a CPTP map) applied for each link of C. Channels that share a person do not in general commute, so the order of interactions matters ([Part II](PART_II.md), §II.2–II.5).
 
